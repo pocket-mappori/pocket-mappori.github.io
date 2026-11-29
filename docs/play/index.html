@@ -399,23 +399,24 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
 <script>
 (() => {
   const mode = new URLSearchParams(location.search).get("cdn");
-  const path = "./assets/full-1780-20261129d/";
-  const entry = "index-DH-MiN9X.js";
+  const path = "./assets/full-1780-20261129e/";
+  const entry = "index-BUbCWyeq.js";
   const preloads = [
-    "trace-Dc9cp0Fl.js",
-    "application-Dc_zr5K4.js",
-    "giftDevice-C4ZUgPoF.js",
+    "trace-CNb_aP0h.js",
+    "application-CIi63PgU.js",
+    "giftDevice-ClwNwRbP.js",
   ];
 
   const downloadSizes = new Map([
     [entry, 811],
-    ["trace-Dc9cp0Fl.js", 61496],
-    ["application-Dc_zr5K4.js", 1750187],
-    ["giftDevice-C4ZUgPoF.js", 14740249],
+    ["trace-CNb_aP0h.js", 61496],
+    ["application-CIi63PgU.js", 1757240],
+    ["giftDevice-ClwNwRbP.js", 14778520],
     ["application-DCaJa8I4.css", 458122],
   ]);
   const progressMessage = "pocket-startup-download-v1";
 
+  const workerVersion = "pocket-mappori-public-1780-20261129e-full";
   function prepareWorker() {
     let serviceWorker;
     try {
@@ -425,7 +426,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
     }
     if (!serviceWorker) return Promise.resolve(false);
     return new Promise((resolve) => {
-      const timeout = setTimeout(() => done(false), 1800);
+      const timeout = setTimeout(() => done(false), serviceWorker.controller ? 3500 : 1800);
       function done(available) {
         clearTimeout(timeout);
         serviceWorker.removeEventListener("controllerchange", connect);
@@ -433,15 +434,15 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
         resolve(available);
       }
       function connect() {
-        serviceWorker.controller?.postMessage(progressMessage);
+        serviceWorker.controller?.postMessage(workerVersion);
       }
       function check(event) {
-        if (event.source === serviceWorker.controller && event.data === progressMessage)
+        if (event.source === serviceWorker.controller && event.data === workerVersion)
           done(true);
       }
       serviceWorker.addEventListener("controllerchange", connect);
       serviceWorker.addEventListener("message", check);
-      serviceWorker.register("./service-worker.js", { updateViaCache: "none" }).catch(() => done(false));
+      serviceWorker.register("./service-worker.js?build=full-1780-20261129e", { updateViaCache: "none" }).then(connect).catch(() => done(false));
       connect();
     });
   }
@@ -550,7 +551,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
   }
 
   function measure(source) {
-    const trial = { build: "full-1780-20261129d", source };
+    const trial = { build: "full-1780-20261129e", source };
     window.__pocketCdnTrial = trial;
     const observer = new MutationObserver(() => {
       if (document.getElementById("startup-shell")) return;
@@ -593,8 +594,8 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
     try {
       const [app, trace] = await Promise.race([
         Promise.all([
-          import(base + "application-Dc_zr5K4.js"),
-          import(base + "trace-Dc9cp0Fl.js"),
+          import(base + "application-CIi63PgU.js"),
+          import(base + "trace-CNb_aP0h.js"),
           styleReady,
         ]),
         new Promise((_, reject) => {
@@ -604,9 +605,9 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
           }, 1000);
         }),
       ]);
-      if (typeof app.e1?.mountApplication !== "function")
+      if (typeof app.e2?.mountApplication !== "function")
         throw Error("CDN application entry incompatible");
-      return { mount: app.e1.mountApplication, trace };
+      return { mount: app.e2.mountApplication, trace };
     } catch (error) {
       style.remove();
       preloaded.forEach((element) => element.remove());
@@ -653,7 +654,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
   const worker = prepareWorker();
   if (mode === "1") {
     const cdn = "https://cdn.jsdelivr.net";
-    const base = cdn + "/gh/pocket-mappori/pocket-mappori.github.io@dbce6bcfb42b574685369c0926a89376a67b6c39/docs/play/" + path.slice(2);
+    const base = cdn + "/gh/pocket-mappori/pocket-mappori.github.io@68e4c54be7f014a897366a7a3b361be479976186/docs/play/" + path.slice(2);
     document.head.append(link("preconnect", cdn));
     document.addEventListener("DOMContentLoaded", async () => {
       await startTrial(base, await worker);

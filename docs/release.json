@@ -1,16 +1,16 @@
 {
   "version": "1.7.8.0",
   "edition": "full-catalog-web",
-  "build": "full-1780-20261129d",
+  "build": "full-1780-20261129e",
   "speciesCount": 1025,
   "entries": {
     "index.html": {
-      "path": "play/assets/full-1780-20261129d/index-DH-MiN9X.js",
-      "sha256": "165095cc8f6a23e04525262067f0c5f8d1514dd2f0c9e027549f0d0510fc7610"
+      "path": "play/assets/full-1780-20261129e/index-BUbCWyeq.js",
+      "sha256": "113e1cba91cb2d7399f2472ea2e21f4ead640f28e9a377771c4b5688e4aa70c5"
     },
     "compat.html": {
-      "path": "play/assets/full-1780-20261129d/compat-NRG54Ahl.js",
-      "sha256": "3963b40e84dcada4e91eb2588ab959f2ed89a2b767a91c4199769e9c60db21ee"
+      "path": "play/assets/full-1780-20261129e/compat-BU-1Xjnf.js",
+      "sha256": "e2c8652211d6d3a572726fa1bc6d1e5c2ec5ff38f9cb8fdfce13fc9a4ee9da9a"
     }
   }
 }

@@ -1,16 +1,89 @@
 const CACHE_PREFIX = "pocket-mappori-public-";
-const CACHE_NAME = CACHE_PREFIX + "1780-20261129d-full";
+const CACHE_NAME = CACHE_PREFIX + "1780-20261129e-full";
 const SCOPE_URL = new URL(self.registration.scope);
-const ASSET_PATH = new URL("./assets/full-1780-20261129d/", SCOPE_URL).pathname;
-const CDN_PATH = new URL("https://cdn.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@dbce6bcfb42b574685369c0926a89376a67b6c39/docs/play/assets/full-1780-20261129d/");
+const ASSET_PATH = new URL("./assets/full-1780-20261129e/", SCOPE_URL).pathname;
+const CDN_PATH = new URL("https://cdn.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@68e4c54be7f014a897366a7a3b361be479976186/docs/play/assets/full-1780-20261129e/");
 const PROGRESS_MESSAGE = "pocket-startup-download-v1";
 const STARTUP_FILES = new Set([
-  "index-DH-MiN9X.js",
-  "trace-Dc9cp0Fl.js",
-  "application-Dc_zr5K4.js",
-  "giftDevice-C4ZUgPoF.js",
+  "index-BUbCWyeq.js",
+  "trace-CNb_aP0h.js",
+  "application-CIi63PgU.js",
+  "giftDevice-ClwNwRbP.js",
   "application-DCaJa8I4.css",
 ]);
+const PREVIOUS_CACHE = CACHE_PREFIX + "1780-20261129d-full";
+const PREVIOUS_SITE = new URL("./assets/full-1780-20261129d/", SCOPE_URL);
+const PREVIOUS_CDN = new URL("https://cdn.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@dbce6bcfb42b574685369c0926a89376a67b6c39/docs/play/assets/full-1780-20261129d/");
+importScripts("./assets/full-1780-20261129e/upgrade-map.js");
+
+// Read only from an already installed previous release. A first visit goes straight to the full asset.
+async function fromPrevious(request, monitor) {
+  const url = new URL(request.url);
+  const name = url.pathname.split("/").pop();
+  const row = self.assetUpgrade[name];
+  if (!row || !self.crypto?.subtle || !await caches.has(PREVIOUS_CACHE)) return;
+  const previous = await caches.open(PREVIOUS_CACHE);
+  const old = await previous.match(new URL(row.source, PREVIOUS_SITE))
+    || await previous.match(new URL(row.source, PREVIOUS_CDN));
+  if (!old?.ok) return;
+
+  const original = new Uint8Array(await old.arrayBuffer());
+  let output = original;
+  const report = await monitor;
+  if (row.patch) {
+    const controller = new AbortController();
+    let watchdog;
+    const reset = () => {
+      clearTimeout(watchdog);
+      watchdog = setTimeout(() => controller.abort(), 6000);
+    };
+    reset();
+    let parts;
+    try {
+      const response = await fetch(new URL(row.patch, url), {signal: controller.signal, credentials:"omit"});
+      if (!response.ok) return;
+      const reader = response.body.getReader(), decoder = new TextDecoder();
+      let json = "", bytes = 0;
+      for (;;) {
+        const {done, value} = await reader.read();
+        if (done) break;
+        bytes += value.byteLength;
+        if (bytes > row.size * 2) { controller.abort(); return; }
+        reset();
+        report?.(Math.min(bytes, row.size - 1), false);
+        json += decoder.decode(value, {stream:true});
+      }
+      parts = JSON.parse(json + decoder.decode());
+    } finally { clearTimeout(watchdog); }
+    output = new Uint8Array(row.size);
+    let at = 0;
+    for (const part of parts) {
+      if (typeof part === "string") {
+        const literal = atob(part);
+        if (at + literal.length > row.size) return;
+        for (let i = 0; i < literal.length; i++) output[at++] = literal.charCodeAt(i);
+      } else {
+        const [start,length] = part;
+        if (!Number.isSafeInteger(start) || !Number.isSafeInteger(length) || start < 0 || length <= 0 ||
+            start + length > original.length || at + length > row.size) return;
+        output.set(original.subarray(start,start + length),at);
+        at += length;
+      }
+    }
+    if (at !== row.size) return;
+  }
+  if (output.byteLength !== row.size) return;
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256",output));
+  const hex = Array.from(digest, b => b.toString(16).padStart(2,"0")).join("");
+  if (hex !== row.sha256) return;
+  report?.(row.size, true);
+  return new Response(output, {headers: {
+    "Content-Type":name.endsWith(".css") ? "text/css; charset=utf-8" : "text/javascript; charset=utf-8",
+    "Access-Control-Allow-Origin":"*",
+    "Cache-Control":"public, max-age=31536000, immutable",
+  }});
+}
+
 const ENTRY_PATHS = new Set(
   ["./", "./index.html", "./compat.html"].map((path) => new URL(path, SCOPE_URL).pathname),
 );
@@ -21,7 +94,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys().catch(() => []);
     await Promise.all(
-      keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+      keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME && key !== PREVIOUS_CACHE)
         .map((key) => caches.delete(key).catch(() => {})),
     );
     await self.clients.claim();
@@ -30,6 +103,7 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("message", (event) => {
   if (event.data === PROGRESS_MESSAGE) event.source?.postMessage(PROGRESS_MESSAGE);
+  if (event.data === CACHE_NAME) event.source?.postMessage(CACHE_NAME);
 });
 
 async function reportDownload(response, report) {
@@ -65,6 +139,8 @@ async function assetResponse(request, monitor) {
     const background = monitor?.then(report => report?.(0, true));
     return { response: cached, background };
   }
+  const upgraded = cache && await fromPrevious(request, monitor).catch(() => null);
+  if (upgraded) return {response:upgraded, background:cache.put(request,upgraded.clone()).catch(() => {})};
   const response = await fetch(request);
   if (!response.ok) return { response };
 
