@@ -1,0 +1,54 @@
+name: Publish README to the personal repository
+
+on:
+  push:
+    branches: [main]
+    paths: [README.md]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-readme-to-personal
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch the current official README
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            'repos/pocket-mappori/pocket-mappori.github.io/contents/README.md?ref=main' > official-readme.md
+          test -s official-readme.md
+
+      - name: Commit README to the personal repository
+        env:
+          README_SYNC_DEPLOY_KEY: ${{ secrets.README_SYNC_DEPLOY_KEY }}
+        run: |
+          destination=w842689062-dot/pocket-mappori
+          git clone --quiet --depth 1 --branch main "https://github.com/$destination.git" personal
+          if cmp -s official-readme.md personal/README.md; then
+            echo "Personal README is already up to date."
+            exit 0
+          fi
+
+          cp official-readme.md personal/README.md
+          git -C personal config user.name 'github-actions[bot]'
+          git -C personal config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C personal add -- README.md
+          git -C personal commit -m 'Sync README from the official website repository'
+
+          test -n "$README_SYNC_DEPLOY_KEY"
+          ssh_dir="$(mktemp -d)"
+          trap 'unlink "$ssh_dir/key"; unlink "$ssh_dir/known_hosts"; rmdir "$ssh_dir"' EXIT
+          umask 077
+          printf '%s\n' "$README_SYNC_DEPLOY_KEY" > "$ssh_dir/key"
+          unset README_SYNC_DEPLOY_KEY
+          printf '%s\n' 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$ssh_dir/known_hosts"
+          export GIT_SSH_COMMAND="ssh -i '$ssh_dir/key' -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile='$ssh_dir/known_hosts'"
+          git -C personal push "git@github.com:$destination.git" HEAD:main
