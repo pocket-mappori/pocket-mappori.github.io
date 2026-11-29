@@ -2,10 +2,10 @@
 
 Pocket Mappori 是一款面向手机浏览器的单人 GPS 探索游戏。走访现实街区，在地图上寻找野生宝可梦，用投球捕捉扩充全国图鉴，再培养队伍参加道馆、对战塔、冠军赛与洞窟挑战。网页版内含 1,025 种宝可梦的图鉴数据和形态规则。
 
-- [游戏官网与完整玩法](https://w842689062-dot.github.io/pocket-mappori/)
-- [直接开始游戏](https://w842689062-dot.github.io/pocket-mappori/play/)
-- [兼容启动](https://w842689062-dot.github.io/pocket-mappori/play/compat.html)
-- [素材包格式及示例](https://w842689062-dot.github.io/pocket-mappori/assets-guide.html)
+- [游戏官网与完整玩法](https://pocket-mappori.github.io/)
+- [直接开始游戏](https://pocket-mappori.github.io/play/)
+- [兼容启动](https://pocket-mappori.github.io/play/compat.html)
+- [素材包格式及示例](https://pocket-mappori.github.io/assets-guide.html)
 
 ## 安装、存档与补图
 
@@ -17,4 +17,4 @@ Pocket Mappori 是一款面向手机浏览器的单人 GPS 探索游戏。走访
 
 ## 发布
 
-当前版本为 **1.7.8.0**，GitHub Pages 通过 `main` 的 `/docs` 提供静态站点。游戏运行产物位于 `docs/play/`。原作精灵图片随本地素材包由玩家自行提供。随包数据与组件的署名见[许可页面](https://w842689062-dot.github.io/pocket-mappori/licenses.html)。
+当前版本为 **1.7.8.0**，GitHub Pages 通过 `main` 的 `/docs` 提供静态站点。游戏运行产物位于 `docs/play/`。原作精灵图片随本地素材包由玩家自行提供。随包数据与组件的署名见[许可页面](https://pocket-mappori.github.io/licenses.html)。
