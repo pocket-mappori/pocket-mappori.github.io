@@ -369,11 +369,150 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
 }
 </style>
 <script>try{const p=localStorage.getItem('pocket-wander:appearance:v1');if(p==='day'||p==='night')document.documentElement.dataset.startupTheme=p;}catch{}</script>
-  <script type="module" crossorigin src="./assets/full-1780-20261129c/index-Cj1lFFut.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/full-1780-20261129c/trace-BnEFz8bz.js">
-  <link rel="modulepreload" crossorigin="" href="./assets/full-1780-20261129c/application-DkaEqX43.js">
-  <link rel="modulepreload" crossorigin="" href="./assets/full-1780-20261129c/giftDevice-CSsWSMHq.js">
-  <link rel="modulepreload" crossorigin="" href="./assets/full-1780-20261129c/trace-BnEFz8bz.js">
+<script>
+(() => {
+  const mode = new URLSearchParams(location.search).get("cdn");
+  const path = "./assets/full-1780-20261129c/";
+  const entry = "index-Cj1lFFut.js";
+  const preloads = [
+    "trace-BnEFz8bz.js",
+    "application-DkaEqX43.js",
+    "giftDevice-CSsWSMHq.js",
+  ];
+
+  function link(rel, href) {
+    const element = document.createElement("link");
+    element.rel = rel;
+    element.crossOrigin = "anonymous";
+    element.href = href;
+    return element;
+  }
+
+  function preload(base) {
+    const links = preloads.map((file) => link("modulepreload", base + file));
+    document.head.append(...links);
+    return links;
+  }
+
+  function startSite(alreadyPreloaded) {
+    if (!alreadyPreloaded) preload(path);
+    const script = document.createElement("script");
+    script.type = "module";
+    script.crossOrigin = "anonymous";
+    script.src = path + entry;
+    document.head.append(script);
+  }
+
+  function measure(source) {
+    const trial = { build: "full-1780-20261129c", source };
+    window.__pocketCdnTrial = trial;
+    const observer = new MutationObserver(() => {
+      if (document.getElementById("startup-shell")) return;
+      trial.readyMs = Math.round(performance.now());
+      observer.disconnect();
+    });
+    observer.observe(document.body, { childList: true });
+    return trial;
+  }
+
+  async function probe(url) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    try {
+      const response = await fetch(url, {
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        signal: controller.signal,
+      });
+      if (!response.ok || !/javascript/i.test(response.headers.get("content-type") || ""))
+        throw Error("CDN entry unavailable");
+      await response.arrayBuffer();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function loadCdn(base) {
+    await probe(base + entry);
+    const preloaded = preload(base);
+    const style = link("stylesheet", base + "application-iHM3jX1F.css");
+    const styleReady = new Promise((resolve, reject) => {
+      style.onload = resolve;
+      style.onerror = () => reject(Error("CDN stylesheet unavailable"));
+    });
+    document.head.append(style);
+    let timer;
+    try {
+      const [app, trace] = await Promise.race([
+        Promise.all([
+          import(base + "application-DkaEqX43.js"),
+          import(base + "trace-BnEFz8bz.js"),
+          styleReady,
+        ]),
+        new Promise((_, reject) => {
+          timer = setTimeout(() => reject(Error("CDN load timed out")), 20000);
+        }),
+      ]);
+      if (typeof app.e0?.mountApplication !== "function")
+        throw Error("CDN application entry incompatible");
+      return { mount: app.e0.mountApplication, trace };
+    } catch (error) {
+      style.remove();
+      preloaded.forEach((element) => element.remove());
+      throw error;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function startTrial(base) {
+    const trial = measure("pending");
+    let app;
+    try {
+      app = await loadCdn(base);
+    } catch (error) {
+      trial.source = "fallback";
+      trial.fallback = error instanceof Error ? error.name + ": " + error.message : "CDN unavailable";
+      trial.fallbackMs = Math.round(performance.now());
+      startSite(false);
+      return;
+    }
+
+    trial.source = "cdn";
+    const { mount, trace } = app;
+    trace.s("resources");
+    trace.f("resources");
+    trace.s("save");
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    // A save failure is handled by the normal startup screen, with no second mount.
+    try {
+      await mount();
+    } catch (error) {
+      trace.a(
+        error instanceof Error && error.message === "SAVE_UNAVAILABLE"
+          ? "SAVE_UNAVAILABLE"
+          : "UI_INITIALIZATION",
+        "application-mount",
+        error,
+      );
+    }
+  }
+
+  if (mode === "1") {
+    const cdn = "https://cdn.jsdelivr.net";
+    const base = cdn + "/gh/pocket-mappori/pocket-mappori.github.io@f99a412ca9af0e439e1f48006515353f4536ee8b/docs/play/" + path.slice(2);
+    document.head.append(link("preconnect", cdn));
+    document.addEventListener("DOMContentLoaded", () => { void startTrial(base); }, { once: true });
+  } else {
+    document.head.append(link("modulepreload", path + entry));
+    preload(path);
+    document.addEventListener("DOMContentLoaded", () => {
+      if (mode === "0") measure("site");
+      startSite(true);
+    }, { once: true });
+  }
+})();
+</script>
 <meta name="pocket-mappori-version" content="1.7.8.0">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/icon-180.png">
