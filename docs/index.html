@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f7ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#152630" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Pocket Mappori 口袋漫游是一款移动端单人定位探索游戏。沿着真实的街道发现原创精灵，练习投球，完成你的精灵图鉴。">
+<title>Pocket Mappori · 口袋漫游</title>
+<link rel="icon" href="./play/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./landing/landing.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="./"><img src="./play/favicon.svg" alt="" width="36" height="36"><span lang="en">Pocket Mappori</span></a>
+    <nav class="site-nav" aria-label="首页导航">
+      <a href="#features">游戏玩法</a>
+      <a href="#guide">安装与存档</a>
+      <a href="#updates">版本记录</a>
+    </nav>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero" aria-labelledby="game-title">
+    <div class="hero-copy">
+      <h1 id="game-title"><span class="game-name" lang="en">Pocket Mappori</span><span class="game-title">口袋漫游</span></h1>
+      <p class="intro">在现实中的街道散步，寻找附近的精灵。投球捕捉，收集伙伴，把每次相遇记进图鉴。</p>
+      <div class="hero-actions">
+        <a class="start" href="./play/">开始游戏</a>
+        <p class="version">原创精灵网页版 · 1.7.8.0</p>
+      </div>
+      <p class="location"><a href="./play/compat.html">兼容启动</a></p>
+    </div>
+    <figure>
+      <div class="showcase-map showcase-map--creatures">
+        <img src="./play/creatures/puddlepuff.svg" alt="泡泡獭" width="144" height="144">
+        <img src="./play/creatures/mossbun.svg" alt="芽团团" width="144" height="144">
+        <img src="./play/creatures/cinderkite.svg" alt="烛尾雀" width="144" height="144">
+      </div>
+    </figure>
+  </section>
+  <section class="features" id="features" aria-labelledby="features-title">
+    <h2 id="features-title">游戏玩法</h2>
+    <ul class="feature-list">
+      <li class="feature-card"><h3>沿街探索</h3><p>开启位置权限后，走动并查看地图上的附近遭遇与补给点。街道底图加载失败时，可在地图内重试。</p></li>
+      <li class="feature-card"><h3>投球捕捉</h3><p>靠近精灵进入捕捉场景，滑动投球。力度和方向由滑动决定，详细手势见「设置 → 帮助与关于 → 投球说明」。</p></li>
+      <li class="feature-card"><h3>收集与整理</h3><p>公开版内置 8 种原创精灵。图鉴记录发现与收集，盒子用于查看和整理已捕捉的伙伴，物品页可查看库存与商店。</p></li>
+    </ul>
+  </section>
+  <section class="features" id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">安装与存档</h2>
+    <div class="details-list">
+      <article class="feature-card"><h3>开始游玩</h3><p>在手机浏览器打开游戏，点「开启真实定位」并授权位置。在 iPhone Safari 中可从游戏页「分享 → 添加到主屏幕」。</p><p>首次加载、街道底图和实时天气需要网络。地图服务可从瓦片请求推断浏览区域。</p></article>
+      <article class="feature-card"><h3>带走进度</h3><p>进度保存在当前浏览器或主屏应用中。换地址、浏览器或设备前，从「设置 → 存档与数据」导出 JSON。备份可能含捕获地点。</p><p>旧宝可梦版的进度请保留原备份。原创版只支持现有原创图鉴，导入图片只更换外观。</p></article>
+      <article class="feature-card"><h3>导入本地素材</h3><p>在「设置 → 存档与数据 → 本地素材包」选择符合格式的 JSON。素材留在当前浏览器，可恢复内置图。</p><a href="./assets-guide.html">查看素材格式与示例</a></article>
+    </div>
+  </section>
+  <section class="updates" id="updates" aria-labelledby="updates-title">
+    <h2 id="updates-title">版本记录</h2>
+    <ol class="history">
+      <li><article class="release"><time datetime="2026-11-29">2026-11-29</time><div><h3>1.7.8.0 公开网页版</h3><ul><li>提供普通与兼容启动入口。</li><li>开放本地素材包导入，支持为已存在的精灵身份更换静态立绘。</li></ul></div></article></li>
+    </ol>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <a class="brand" href="./"><img src="./play/favicon.svg" alt="" width="36" height="36"><span lang="en">Pocket Mappori</span></a>
+    <div class="footer-links">
+      <a href="./licenses.html">第三方资源许可</a>
+      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+      <a href="https://github.com/w842689062-dot/pocket-mappori">发布仓库</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

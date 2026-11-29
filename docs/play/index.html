@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><script>(function () {
+  var events = [];
+  var finished = false;
+  var storageKey = "pocket-mappori:startup-diagnostics";
+  var mode = document.documentElement.dataset.startupMode || "normal";
+  function assetPath(value) {
+    try {
+      var url = new URL(value, location.href);
+      if (url.origin !== location.origin) return undefined;
+      return /^\/(assets\/[\w.-]+\.(js|css)|index\.html|compat\.html)$/.test(
+        url.pathname,
+      )
+        ? url.pathname
+        : undefined;
+    } catch (_) {
+      return undefined;
+    }
+  }
+  function trace() {
+    return {
+      mode: mode,
+      stages: window.__pocketStartupTrace || [],
+      issues: window.__pocketStartupIssues || [],
+      events: events.slice(),
+    };
+  }
+  function record(type, error, asset) {
+    if (
+      finished ||
+      (!document.getElementById("startup-shell") &&
+        document.readyState === "complete")
+    )
+      return;
+    var frames = [];
+    if (error && typeof error.stack === "string") {
+      frames = (
+        error.stack.match(/\/assets\/[\w.-]+\.js:\d+:\d+/g) || []
+      ).slice(0, 10);
+    }
+    events.push({
+      type: type,
+      atMs: Math.round(performance.now()),
+      errorType:
+        error &&
+        /^(Error|TypeError|ReferenceError|SyntaxError|RangeError|SecurityError|NotSupportedError|AbortError)$/.test(
+          error.name,
+        )
+          ? error.name
+          : undefined,
+      asset: assetPath(asset || ""),
+      frames: frames,
+    });
+    if (events.length > 50) events.shift();
+  }
+  window.__pocketStartupDiagnostic = record;
+  window.__pocketRevealStartupLog = function () {
+    var button = document.getElementById("startup-log");
+    if (button && !finished) button.hidden = false;
+  };
+  window.addEventListener(
+    "error",
+    function (event) {
+      if (event.target === window)
+        record("javascript-error", event.error, event.filename);
+      else {
+        var element = event.target;
+        if (
+          element &&
+          (element.tagName === "SCRIPT" || element.tagName === "LINK")
+        )
+          record("resource-error", null, element.src || element.href);
+      }
+    },
+    true,
+  );
+  window.addEventListener("unhandledrejection", function (event) {
+    record("unhandled-rejection", event.reason);
+  });
+  window.addEventListener("vite:preloadError", function (event) {
+    record("module-preload-error", event.payload);
+  });
+  window.addEventListener("pagehide", function () {
+    if (finished) return;
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify(trace()));
+    } catch (_) {}
+  });
+  document.addEventListener("click", function (event) {
+    if (!event.target || event.target.id !== "startup-log") return;
+    var button = event.target;
+    if (button.hidden || button.disabled) return;
+    button.disabled = true;
+    var status = document.getElementById("startup-log-status");
+    function exportLog(device) {
+      var previous;
+      try {
+        previous = JSON.parse(sessionStorage.getItem(storageKey) || "null");
+      } catch (_) {}
+      var resources = performance
+        .getEntriesByType("resource")
+        .map(function (entry) {
+          var path = assetPath(entry.name);
+          return path
+            ? {
+                path: path,
+                ms: Math.round(entry.duration),
+                bytes: entry.encodedBodySize,
+                status: entry.responseStatus,
+              }
+            : null;
+        })
+        .filter(Boolean)
+        .slice(-60);
+      var json = JSON.stringify(
+        {
+          format: 1,
+          device: device,
+          userAgent: navigator.userAgent,
+          viewport: {
+            width: innerWidth,
+            height: innerHeight,
+            scale: devicePixelRatio,
+          },
+          attempt: trace(),
+          previousAttempt: previous,
+          resources: resources,
+        },
+        null,
+        2,
+      );
+      var name =
+        "Pocket-Mappori-startup-" +
+        new Date().toISOString().replace(/[:.]/g, "-") +
+        ".json";
+      if (nativeSend) {
+        var bytes = new TextEncoder().encode(json);
+        var encoded = "";
+        for (var i = 0; i < bytes.length; i++)
+          encoded += String.fromCharCode(bytes[i]);
+        return nativeSend("beginExport", { bytes: bytes.length }).then(
+          function () {
+            return nativeSend("appendExport", { data: btoa(encoded) })
+              .then(function () {
+                return nativeSend("finishExport", { name: name });
+              })
+              .finally(function () {
+                return nativeSend("clearTransfer", {}).catch(function () {});
+              });
+          },
+        );
+      }
+      var url = URL.createObjectURL(
+        new Blob([json], { type: "application/json" }),
+      );
+      var link = document.createElement("a");
+      link.href = url;
+      link.download = name;
+      link.click();
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+      }, 1000);
+      return Promise.resolve();
+    }
+    var native = window.Capacitor;
+    var nativeSend =
+      native &&
+      native.getPlatform &&
+      native.getPlatform() === "android" &&
+      native.nativePromise
+        ? function (method, options) {
+            return native.nativePromise("SaveFiles", method, options);
+          }
+        : null;
+    (nativeSend
+      ? nativeSend("startupDevice", {}).catch(function () {})
+      : Promise.resolve()
+    )
+      .then(exportLog)
+      .then(
+        function (result) {
+          status.hidden = !!(result && result.cancelled);
+          status.textContent = status.hidden ? "" : "启动日志已导出。";
+        },
+        function () {
+          status.hidden = false;
+          status.textContent = "启动日志导出失败，请重试。";
+        },
+      )
+      .finally(function () {
+        button.disabled = false;
+      });
+  });
+  window.__pocketStartupDiagnosticReady = function () {
+    finished = true;
+    try {
+      sessionStorage.removeItem(storageKey);
+    } catch (_) {}
+  };
+  record("shell-script");
+})();
+</script>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#ecf7ee"/><meta name="description" content="Pocket Mappori 口袋漫游，带上好奇心，发现身边的小小奇遇。"/>
+<title>Pocket Mappori · 口袋漫游</title><link rel="icon" type="image/svg+xml" href="./favicon.svg"/>
+<style>html {
+  --boot-bg: #f8faf4;
+  --boot-center-y: 60%;
+}
+
+.startup1813 {
+  --boot-ink: #253e34;
+  --boot-muted: #516b5d;
+  --boot-line: #dbe7da;
+  --boot-accent: #4c7a61;
+  --boot-action: #e5eee2;
+  --boot-primary: #416f58;
+  --boot-primary-ink: white;
+  --boot-highlight: #ffffffcf;
+  --boot-progress: 0%;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: max(24px, env(safe-area-inset-top))
+    max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom))
+    max(24px, env(safe-area-inset-left));
+  color: var(--boot-ink);
+  background: var(--boot-bg);
+  font:
+    400 1rem/1.5 system-ui,
+    sans-serif;
+  text-align: center;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-startup-theme="day"]) {
+    --boot-bg: #1e3039;
+  }
+  html:not([data-startup-theme="day"]) .startup1813 {
+    --boot-ink: #e1ece5;
+    --boot-muted: #b3c8be;
+    --boot-line: #314a4e;
+    --boot-accent: #a4cdb3;
+    --boot-action: #2d4348;
+    --boot-primary: #a6cfb5;
+    --boot-primary-ink: #203a32;
+    --boot-highlight: #ddefde4a;
+  }
+}
+
+html[data-startup-theme="night"] {
+  --boot-bg: #1e3039;
+}
+
+html[data-startup-theme="night"] .startup1813 {
+  --boot-ink: #e1ece5;
+  --boot-muted: #b3c8be;
+  --boot-line: #314a4e;
+  --boot-accent: #a4cdb3;
+  --boot-action: #2d4348;
+  --boot-primary: #a6cfb5;
+  --boot-primary-ink: #203a32;
+  --boot-highlight: #ddefde4a;
+}
+
+.startup1813 :is(h1, p) {
+  margin: 0;
+}
+
+.startup1813 [hidden] {
+  display: none !important;
+}
+
+.startup1813 .startup-panel {
+  box-sizing: border-box;
+  flex: none;
+  width: min(100%, 21rem);
+  margin-top: calc(60vh - 2px);
+}
+
+.startup1813 .startup-avatar {
+  position: absolute;
+  top: var(--boot-y, var(--boot-center-y));
+  left: var(--boot-x, 50%);
+  transition:
+    top 220ms cubic-bezier(0.22, 0.8, 0.3, 1),
+    left 220ms cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+.startup1813 .startup-avatar-art {
+  position: relative;
+}
+
+.startup1813[data-avatar-state="ready"] .startup-avatar-art {
+  animation: startup-player-arrive 460ms cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+
+.startup1813 #startup-avatar-sprite {
+  position: absolute;
+  overflow: hidden;
+}
+
+.startup1813 #startup-avatar-sprite > img {
+  position: absolute;
+  max-width: none;
+  image-rendering: pixelated;
+}
+
+.startup1813 .startup-curtain {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.startup1813 .startup-curtain-fill {
+  fill: var(--boot-bg);
+}
+
+.startup1813 h1 {
+  font-size: 1.25rem;
+  font-weight: 720;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+}
+
+.startup1813 .startup-readout {
+  margin-top: 16px;
+}
+
+.startup1813 .startup-progress-track {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--boot-line);
+  box-shadow: inset 0 1px 0 var(--boot-highlight);
+}
+
+.startup1813 .startup-progress-track::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--boot-accent);
+  transform: translateX(calc(var(--boot-progress) - 100%));
+  transition: transform 360ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  content: "";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .startup1813 .startup-progress-track::after {
+    transition: none;
+  }
+}
+
+:root[data-motion="reduce"] .startup1813 .startup-progress-track::after {
+  transition: none;
+}
+
+.startup1813 #startup-progress {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.startup1813 .startup-status {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  text-align: start;
+}
+
+.startup1813 #startup-phase {
+  color: var(--boot-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.startup1813 #startup-count {
+  flex: none;
+  color: var(--boot-muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.startup1813 .startup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.startup1813 .startup-actions > :not([hidden]) {
+  margin-top: 12px;
+}
+
+.startup1813 :is(button, a) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--boot-ink);
+  background: var(--boot-action);
+  font:
+    650 0.9375rem/1.3 system-ui,
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.startup1813 #startup-retry {
+  color: var(--boot-primary-ink);
+  background: var(--boot-primary);
+}
+
+.startup1813 :is(button, a):focus-visible {
+  outline: 2px solid var(--boot-accent);
+  outline-offset: 2px;
+}
+
+.startup1813 button:disabled {
+  opacity: 0.6;
+}
+
+.startup1813 #startup-log-status {
+  flex-basis: 100%;
+  color: var(--boot-muted);
+}
+
+.startup1813[data-state="failed"] .startup-progress-track {
+  display: none;
+}
+
+.startup1813[data-state="failed"] {
+  --boot-center-y: 31%;
+}
+
+.startup1813[data-state="failed"] .startup-panel {
+  margin-top: calc(31vh - 2px);
+}
+
+.startup1813[data-state="complete"] {
+  animation: startup-cover-exit 310ms 150ms ease both;
+  pointer-events: none;
+}
+
+html[data-startup-map-reveal] .startup1813[data-state="complete"] {
+  overflow: hidden;
+  background: transparent;
+  animation: none;
+}
+
+html[data-startup-map-reveal]
+  .startup1813[data-state="complete"]
+  .startup-curtain {
+  display: block;
+}
+
+html[data-startup-map-reveal]
+  .startup1813[data-state="complete"]
+  #startup-iris {
+  transform-origin: 0 0;
+  transform-box: view-box;
+  animation: startup-map-open 675ms 135ms cubic-bezier(0.25, 0.6, 0.32, 1) both;
+}
+
+html[data-startup-map-reveal]
+  .startup1813[data-state="complete"]
+  .startup-panel {
+  animation: startup-title-exit 220ms 400ms ease-out both;
+}
+
+/* The loading actor owns the sprite until the same frame that shows the live one. */
+html[data-startup-map-reveal]:not([data-startup-player-handoff="live"])
+  .world-map
+  .player-marker {
+  visibility: hidden;
+}
+
+html[data-startup-player-handoff="live"] .startup1813 .startup-avatar {
+  visibility: hidden;
+}
+
+html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
+  animation: startup-cover-exit 190ms ease-out both;
+}
+
+@keyframes startup-cover-exit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes startup-map-open {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes startup-player-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(9px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes startup-title-exit {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+
+@media (max-height: 540px) {
+  .startup1813 .startup-panel {
+    margin-top: calc(60vh - 8px);
+  }
+  .startup1813[data-state="failed"] .startup-panel {
+    margin-top: calc(31vh - 8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .startup1813[data-state="complete"],
+  .startup1813[data-avatar-state="ready"] .startup-avatar-art {
+    animation: none;
+  }
+  .startup1813 .startup-avatar {
+    transition: none;
+  }
+}
+
+:root[data-motion="reduce"]
+  .startup1813[data-avatar-state="ready"]
+  .startup-avatar-art {
+  animation: none;
+}
+</style>
+<script>try{const p=localStorage.getItem('pocket-wander:appearance:v1');if(p==='day'||p==='night')document.documentElement.dataset.startupTheme=p;}catch{}</script>
+  <script type="module" crossorigin src="./assets/public-1780-20261129/index-vodeaZyi.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/public-1780-20261129/trace--Vz2J_10.js">
+  <link rel="modulepreload" crossorigin="" href="./assets/public-1780-20261129/application-y2lKKvEW.js">
+  <link rel="modulepreload" crossorigin="" href="./assets/public-1780-20261129/giftDevice-CsOLtU1u.js">
+  <link rel="modulepreload" crossorigin="" href="./assets/public-1780-20261129/trace--Vz2J_10.js">
+<meta name="pocket-mappori-version" content="1.7.8.0">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="口袋漫游">
+</head>
+<body>
+<section id="startup-shell" class="startup1813" aria-label="启动游戏">
+<svg class="startup-curtain" aria-hidden="true" width="100%" height="100%">
+  <defs>
+    <mask id="startup-iris-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+      <rect width="100%" height="100%" fill="white"/>
+      <g id="startup-iris-origin"><circle id="startup-iris" r="1" fill="black"/></g>
+    </mask>
+  </defs>
+  <rect class="startup-curtain-fill" width="100%" height="100%" mask="url(#startup-iris-mask)"/>
+</svg>
+<div class="startup-avatar" aria-hidden="true">
+  <div class="startup-avatar-art">
+    <span id="startup-avatar-sprite" hidden></span>
+  </div>
+</div>
+<div class="startup-panel">
+<h1>Pocket Mappori</h1>
+<div class="startup-readout">
+<div id="startup-progress-track" class="startup-progress-track" aria-hidden="true"></div>
+<progress id="startup-progress" value="0" max="3" aria-label="启动进度"></progress>
+<div class="startup-status"><p id="startup-phase" role="status">准备游戏资料…</p><small id="startup-count" aria-hidden="true">0 / 3</small></div>
+</div>
+<div id="startup-actions" class="startup-actions"><button id="startup-log" type="button" hidden>导出启动日志</button><small id="startup-log-status" role="status" hidden></small>
+<button id="startup-compat" type="button" hidden>兼容启动</button>
+<button id="startup-retry" type="button" hidden>重试</button>
+<button id="startup-export" type="button" hidden>导出原始存档</button>
+</div>
+<noscript>请启用 JavaScript 后重新打开游戏。</noscript>
+</div>
+</section>
+<div id="root" inert></div>
+<script>
+window.__pocketRevealCompatibility=()=>{if(['android','web-private','sites','pages-public'].includes('pages-public'))document.getElementById('startup-compat').hidden=false;};
+document.getElementById('startup-compat').addEventListener('click',()=>location.replace('./compat.html'));
+window.__pocketStartupWatchdog=window.setTimeout(()=>{if(!document.getElementById('startup-shell'))return;window.__pocketStartupDiagnostic?.('watchdog');window.__pocketRevealStartupLog?.();document.getElementById('startup-phase').textContent='加载时间较长，可重试或继续等待。';document.getElementById('startup-retry').hidden=false;window.__pocketRevealCompatibility();},18000);
+document.getElementById('startup-retry').addEventListener('click',()=>location.reload());
+document.getElementById('startup-export').addEventListener('click',()=>{try{const raw=localStorage.getItem('pocket-wander:save:v1');if(!raw)throw Error();const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='Pocket-Mappori-原始存档.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),0);}catch{document.getElementById('startup-phase').textContent='无法读取本地进度，请检查浏览器存储权限。';}});
+window.addEventListener('error',(event)=>{if(!(event.target instanceof HTMLScriptElement)||event.target.type!=='module')return;clearTimeout(window.__pocketStartupWatchdog);window.__pocketRevealStartupLog?.();document.getElementById('startup-phase').textContent='游戏入口资源未能加载，请重试。';document.getElementById('startup-shell').dataset.state='failed';document.getElementById('startup-progress').hidden=true;document.getElementById('startup-retry').hidden=false;window.__pocketRevealCompatibility();},true);
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./service-worker.js', { updateViaCache: 'none' }).catch(() => {});
+}
+</script>
+</body></html>

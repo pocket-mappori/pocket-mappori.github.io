@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "name": "芽团团 · 本地素材示例",
+  "entries": [
+    {
+      "key": "creature:mossbun:default:normal",
+      "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAz0lEQVR4AeySvQ3CMBSEHaZhBBomoGIBempKSgQdNT0LUDEBDQUDsE2ir4ssy8+XKIqflEhX5P04d5+zCjM/iwH/BN7/a5uT9Yv5IZBKaaUr6fshUJJmyMxCwDeBzWHfDrn3/o5vAiS53H4hpd363CBmcqqfAPeMUilzydhBuRl69RPA5ZSSCXzux4BiU9RQXLfeZQPWgWpfNrA9PQKKP0QNxXXrXTZgHaj26zfwfb4apCZjB1l79ROwEozt+yHAfSoqJeOHQGkidW5yApahDgAA//+lpoD9AAAABklEQVQDABe2dUHp7HpfAAAAAElFTkSuQmCC",
+      "source": "Pocket Mappori 网页版原创示例",
+      "license": "MIT"
+    }
+  ]
+}

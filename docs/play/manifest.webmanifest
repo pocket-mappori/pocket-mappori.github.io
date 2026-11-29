@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Pocket Mappori · 口袋漫游",
+  "short_name": "口袋漫游",
+  "description": "沿着真实街道探索并捕捉原创精灵。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ecf7ee",
+  "theme_color": "#4b7a63",
+  "icons": [
+    {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
