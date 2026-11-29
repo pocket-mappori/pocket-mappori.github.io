@@ -491,3 +491,35 @@ h3 {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.showcase-map--dex {
+  min-height: clamp(12rem, 35vw, 27rem);
+}
+.dex-cover {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 100%;
+  padding: 1rem 1.5rem;
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: 0 0.625rem 2rem var(--image-shadow);
+}
+.dex-cover img {
+  width: clamp(3.5rem, 8vw, 6rem);
+  height: auto;
+}
+.dex-cover strong,
+.dex-cover span {
+  display: block;
+}
+.dex-cover strong {
+  font-size: clamp(1.25rem, 4vw, 2.5rem);
+  line-height: 1.25;
+}
+.dex-cover span {
+  color: var(--muted);
+}
+.feature-card code {
+  overflow-wrap: anywhere;
+}

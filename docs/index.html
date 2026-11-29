@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f7ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#152630" media="(prefers-color-scheme: dark)">
-<meta name="description" content="Pocket Mappori 口袋漫游是一款移动端单人定位探索游戏。沿着真实的街道发现原创精灵，练习投球，完成你的精灵图鉴。">
+<meta name="description" content="Pocket Mappori 口袋漫游是一款移动端单人定位探索游戏。探索真实街区、投球捕捉、收集全国图鉴，培养伙伴并挑战道馆。">
 <title>Pocket Mappori · 口袋漫游</title>
 <link rel="icon" href="./play/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./landing/landing.css">
@@ -25,19 +25,21 @@
   <section class="hero" aria-labelledby="game-title">
     <div class="hero-copy">
       <h1 id="game-title"><span class="game-name" lang="en">Pocket Mappori</span><span class="game-title">口袋漫游</span></h1>
-      <p class="intro">在现实中的街道散步，寻找附近的精灵。投球捕捉，收集伙伴，把每次相遇记进图鉴。</p>
+      <p class="intro">沿着现实中的街道寻找野生宝可梦。投球捕捉、培养伙伴，再带着自己的队伍挑战道馆和对战塔。</p>
       <div class="hero-actions">
         <a class="start" href="./play/">开始游戏</a>
-        <p class="version">原创精灵网页版 · 1.7.8.0</p>
+        <p class="version">网页版 · 1.7.8.0</p>
       </div>
       <p class="location"><a href="./play/compat.html">兼容启动</a></p>
     </div>
-    <figure>
-      <div class="showcase-map showcase-map--creatures">
-        <img src="./play/creatures/puddlepuff.svg" alt="泡泡獭" width="144" height="144">
-        <img src="./play/creatures/mossbun.svg" alt="芽团团" width="144" height="144">
-        <img src="./play/creatures/cinderkite.svg" alt="烛尾雀" width="144" height="144">
+    <figure class="showcase">
+      <div class="showcase-map showcase-map--dex">
+        <div class="dex-cover">
+          <img src="./play/creatures/missing.svg" alt="" width="96" height="96">
+          <div><strong>1,025 种</strong><span>全国图鉴</span></div>
+        </div>
       </div>
+      <figcaption>精灵立绘可在游戏内从本地素材包补充</figcaption>
     </figure>
   </section>
   <section class="features" id="features" aria-labelledby="features-title">
@@ -45,21 +47,24 @@
     <ul class="feature-list">
       <li class="feature-card"><h3>沿街探索</h3><p>开启位置权限后，走动并查看地图上的附近遭遇与补给点。街道底图加载失败时，可在地图内重试。</p></li>
       <li class="feature-card"><h3>投球捕捉</h3><p>靠近精灵进入捕捉场景，滑动投球。力度和方向由滑动决定，详细手势见「设置 → 帮助与关于 → 投球说明」。</p></li>
-      <li class="feature-card"><h3>收集与整理</h3><p>公开版内置 8 种原创精灵。图鉴记录发现与收集，盒子用于查看和整理已捕捉的伙伴，物品页可查看库存与商店。</p></li>
+      <li class="feature-card"><h3>全国图鉴与培养</h3><p>记录 1,025 种宝可梦和已发现形态。在盒子整理收藏、分配训练点、调整招式、装备道具与进化。</p></li>
+      <li class="feature-card"><h3>道馆与对战塔</h3><p>组队挑战属性道馆、每日冠军赛、经典对战塔和洞窟。娱乐模式包含租借阵容、盲盒单打和盲盒双打。</p></li>
+      <li class="feature-card"><h3>家园与调查</h3><p>收获树果、料理与制作道具，使用田野调查、每日任务和成长里程碑记录进展。</p></li>
+      <li class="feature-card"><h3>地图遭遇与交换</h3><p>寻找训练家、火箭队和野外头目，或用盒子里符合资格的伙伴参加训练家交换和神秘交换。</p></li>
     </ul>
   </section>
   <section class="features" id="guide" aria-labelledby="guide-title">
     <h2 id="guide-title">安装与存档</h2>
     <div class="details-list">
       <article class="feature-card"><h3>开始游玩</h3><p>在手机浏览器打开游戏，点「开启真实定位」并授权位置。在 iPhone Safari 中可从游戏页「分享 → 添加到主屏幕」。</p><p>首次加载、街道底图和实时天气需要网络。地图服务可从瓦片请求推断浏览区域。</p></article>
-      <article class="feature-card"><h3>带走进度</h3><p>进度保存在当前浏览器或主屏应用中。换地址、浏览器或设备前，从「设置 → 存档与数据」导出 JSON。备份可能含捕获地点。</p><p>旧宝可梦版的进度请保留原备份。原创版只支持现有原创图鉴，导入图片只更换外观。</p></article>
-      <article class="feature-card"><h3>导入本地素材</h3><p>在「设置 → 存档与数据 → 本地素材包」选择符合格式的 JSON。素材留在当前浏览器，可恢复内置图。</p><a href="./assets-guide.html">查看素材格式与示例</a></article>
+      <article class="feature-card"><h3>带走进度</h3><p>进度保存在当前浏览器或主屏应用中。换地址、浏览器或设备前，从「设置 → 存档与数据」导出 JSON。备份可能含捕获地点。</p><p>从旧网址或 Android 应用迁移时，先在旧端导出，再在本页打开的游戏里导入。旧端和新站各自保存进度。</p></article>
+      <article class="feature-card"><h3>导入本地素材</h3><p>在「设置 → 存档与数据 → 本地素材包」选择 JSON，按全国图鉴编号和形态补充普通、闪光及背面立绘。图片留在当前浏览器。缺图时游戏显示统一占位图。</p><a href="./assets-guide.html">查看素材格式与示例</a></article>
     </div>
   </section>
   <section class="updates" id="updates" aria-labelledby="updates-title">
     <h2 id="updates-title">版本记录</h2>
     <ol class="history">
-      <li><article class="release"><time datetime="2026-11-29">2026-11-29</time><div><h3>1.7.8.0 公开网页版</h3><ul><li>提供普通与兼容启动入口。</li><li>开放本地素材包导入，支持为已存在的精灵身份更换静态立绘。</li></ul></div></article></li>
+      <li><article class="release"><time datetime="2026-11-29">2026-11-29</time><div><h3>1.7.8.0 公开网页版</h3><ul><li>提供完整图鉴、正常与兼容启动入口，沿用原存档格式和网页版玩法。</li><li>精灵立绘由本地素材包补充，支持按形态、性别和闪光映射。</li></ul></div></article></li>
     </ol>
   </section>
 </main>

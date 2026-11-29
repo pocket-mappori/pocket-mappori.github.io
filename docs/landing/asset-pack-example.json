@@ -1,11 +1,17 @@
 {
   "version": 1,
-  "name": "芽团团 · 本地素材示例",
+  "name": "全国图鉴 #001 · 补图格式示例",
   "entries": [
     {
-      "key": "creature:mossbun:default:normal",
-      "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAz0lEQVR4AeySvQ3CMBSEHaZhBBomoGIBempKSgQdNT0LUDEBDQUDsE2ir4ssy8+XKIqflEhX5P04d5+zCjM/iwH/BN7/a5uT9Yv5IZBKaaUr6fshUJJmyMxCwDeBzWHfDrn3/o5vAiS53H4hpd363CBmcqqfAPeMUilzydhBuRl69RPA5ZSSCXzux4BiU9RQXLfeZQPWgWpfNrA9PQKKP0QNxXXrXTZgHaj26zfwfb4apCZjB1l79ROwEozt+yHAfSoqJeOHQGkidW5yApahDgAA//+lpoD9AAAABklEQVQDABe2dUHp7HpfAAAAAElFTkSuQmCC",
-      "source": "Pocket Mappori 网页版原创示例",
+      "key": "creature:pokemon:1:default:normal",
+      "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAApElEQVR42u2WwQ2AMAhF2z+aQxjj1SmcwCm8GuMQrqYTaAt87EG4tsDr55M0pYi/R3477KbhYjQ51z2LAFiNa0DQegT46vVPtc0KbHPPVUDT3AIB1su1EGDKroEAe+ZSCHgYTgIBL7fX3ofnqtXkwXvPS/lFgHE5TAClfDCKWPLALKa5D4+iEliwZZUqBeZsNV4By91ao4KxYpZVjT9h8295RMQNe9VFmmMzx/8AAAAASUVORK5CYII=",
+      "source": "Pocket Mappori 网页素材格式示意",
+      "license": "MIT"
+    },
+    {
+      "key": "creature:pokemon:1:default:normal:back",
+      "dataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAaElEQVR42mNgGAUjHTDik3RKjvhPDUv2zV3BSJIDqGUxMQ5hGugoYKKX73GZPeAhwEKK4rRsS6LUzZp6nPwoGPA0MOqAUQeMOmDUAaMOGHEOIKk2JKWWG7pRgK8BOSzbhAPeLB8FowAAJwEZKIPHd/wAAAAASUVORK5CYII=",
+      "source": "Pocket Mappori 网页素材格式示意",
       "license": "MIT"
     }
   ]

@@ -18,12 +18,13 @@
         <h2>素材包格式</h2>
         <p>文件包含 <code>version</code>（值为 1）、<code>name</code> 和 <code>entries</code>，每项包含 <code>key</code>、<code>dataUrl</code>、<code>source</code>、<code>license</code>。</p>
         <p>图片为内嵌 Base64 PNG，含透明像素，边长各为 8 到 512 像素。每个映射键唯一，整包最多 12 MiB。使用有权使用的本地图片并填写来源与许可。</p>
-        <a href="./landing/asset-pack-example.json" download>下载原创素材包示例</a>
+        <a href="./landing/asset-pack-example.json" download>下载素材包示例</a>
       </article>
       <article class="feature-card">
         <h2>精灵立绘映射</h2>
-        <p><code>creature:mossbun:default:normal</code> 对应芽团团的默认普通立绘。末段可用 <code>shiny</code> 区分异色，可追加 <code>:male</code> 或 <code>:female</code> 指定性别。</p>
-        <p>接口也预留 <code>creature:pokemon:25:default:normal</code> 这样的身份键。只有运行目录中已有的物种或形态才会显示相应图片。在公开版导入此类键不会添加原作物种、招式或图鉴资料。</p>
+        <p><code>creature:pokemon:1:default:normal</code> 对应全国图鉴 #001 的普通正面。闪光用 <code>shiny</code>，指定性别可接 <code>:male</code> 或 <code>:female</code>，背面在最后接 <code>:back</code>。</p>
+        <p>默认形态用 <code>default</code>。为其他形态补图时，用对应的 <code>form:数字</code> 身份键。当前常规对战显示正面，背面键供支持该视角的场景使用。</p>
+        <p>示例附两张几何示意图，导入后可在已发现的 #001 条目或持有的 #001 伙伴上查看。替换示意图时保留对应身份键。</p>
         <p>图片保存在当前浏览器的本地素材库中，游戏存档的导出和导入不会携带素材包。</p>
       </article>
     </div>
