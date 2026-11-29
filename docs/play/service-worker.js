@@ -40,7 +40,7 @@ async function fromPrevious(request, monitor) {
     reset();
     let parts;
     try {
-      const response = await fetch(new URL(row.patch, url), {signal: controller.signal, credentials:"omit"});
+      const response = await fetch(new URL(ASSET_PATH + row.patch, SCOPE_URL), {signal: controller.signal, credentials:"omit"});
       if (!response.ok) return;
       const reader = response.body.getReader(), decoder = new TextDecoder();
       let json = "", bytes = 0;
