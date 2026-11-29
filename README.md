@@ -4,7 +4,7 @@
 
 **当前网页版 1.7.8.0 · 全国图鉴 1,025 种**
 
-[开始游戏](https://pocket-mappori.github.io/play/) · [兼容启动](https://pocket-mappori.github.io/play/compat.html) · [游戏官网](https://pocket-mappori.github.io/)
+[开始游戏](https://pocket-mappori.github.io/play/) · [兼容启动](https://pocket-mappori.github.io/play/compat.html) · [口袋漫图官网](https://pocket-mappori.github.io/)
 
 ## 开始游玩
 
