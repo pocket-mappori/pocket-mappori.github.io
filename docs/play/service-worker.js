@@ -1,7 +1,7 @@
 const CACHE_PREFIX = "pocket-mappori-public-";
-const CACHE_NAME = CACHE_PREFIX + "1780-20261129-full";
+const CACHE_NAME = CACHE_PREFIX + "1780-20261129b-full";
 const SCOPE_URL = new URL(self.registration.scope);
-const ASSET_PATH = new URL("./assets/full-1780-20261129/", SCOPE_URL).pathname;
+const ASSET_PATH = new URL("./assets/full-1780-20261129b/", SCOPE_URL).pathname;
 const ENTRY_PATHS = new Set(
   ["./", "./index.html", "./compat.html"].map((path) => new URL(path, SCOPE_URL).pathname),
 );
