@@ -189,11 +189,38 @@ html[data-startup-theme="night"] .startup1813 {
   line-height: 1.5;
 }
 
-.startup1813 #startup-count {
+.startup1813 :is(#startup-count, #startup-download-stats) {
   flex: none;
   color: var(--boot-muted);
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
+}
+
+.startup1813 #startup-download-stats {
+  white-space: nowrap;
+}
+
+.startup1813[data-downloading]:not([data-state="failed"]) :is(#startup-phase, #startup-count) {
+  display: none;
+}
+
+.startup1813:not([data-downloading]) :is(#startup-download-phase, #startup-download-stats),
+.startup1813[data-state="failed"] :is(#startup-download-phase, #startup-download-stats) {
+  display: none;
+}
+
+.startup1813 #startup-download-phase {
+  color: var(--boot-muted);
+  font-size: 0.9375rem;
+}
+
+.startup1813[data-downloading] .startup-status {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.startup1813[data-downloading] .startup-progress-track::after {
+  transform: translateX(calc(var(--boot-download-progress, 0%) - 100%));
 }
 
 .startup1813 .startup-actions {
@@ -380,6 +407,123 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
     "giftDevice-CSsWSMHq.js",
   ];
 
+  const downloadSizes = new Map([
+    [entry, 811],
+    ["trace-BnEFz8bz.js", 61496],
+    ["application-DkaEqX43.js", 1720793],
+    ["giftDevice-CSsWSMHq.js", 14721347],
+    ["application-iHM3jX1F.css", 457619],
+  ]);
+  const progressMessage = "pocket-startup-download-v1";
+
+  function prepareWorker() {
+    let serviceWorker;
+    try {
+      serviceWorker = navigator.serviceWorker;
+    } catch {
+      return Promise.resolve(false);
+    }
+    if (!serviceWorker) return Promise.resolve(false);
+    return new Promise((resolve) => {
+      const timeout = setTimeout(() => done(false), 1800);
+      function done(available) {
+        clearTimeout(timeout);
+        serviceWorker.removeEventListener("controllerchange", connect);
+        serviceWorker.removeEventListener("message", check);
+        resolve(available);
+      }
+      function connect() {
+        serviceWorker.controller?.postMessage(progressMessage);
+      }
+      function check(event) {
+        if (event.source === serviceWorker.controller && event.data === progressMessage)
+          done(true);
+      }
+      serviceWorker.addEventListener("controllerchange", connect);
+      serviceWorker.addEventListener("message", check);
+      serviceWorker.register("./service-worker.js", { updateViaCache: "none" }).catch(() => done(false));
+      connect();
+    });
+  }
+
+  function watchDownload(base, fromCdn) {
+    const shell = document.getElementById("startup-shell");
+    const stats = document.getElementById("startup-download-stats");
+    const urls = new Map(
+      [...downloadSizes].filter(([file]) => !fromCdn || file !== entry)
+        .map(([file, size]) => [new URL(base + file, location.href).href, size]),
+    );
+    const total = [...urls.values()].reduce((sum, size) => sum + size, 0);
+    const loaded = new Map();
+    const serviceWorker = navigator.serviceWorker;
+    let bytes = 0;
+    let networkBytes = 0;
+    let lastActivity = performance.now();
+    let sampledAt = lastActivity;
+    let sampledBytes = 0;
+    let rate;
+    let timer;
+
+    function paint() {
+      if (!networkBytes) return;
+      const now = performance.now();
+      const elapsed = now - sampledAt;
+      if (elapsed >= 500) {
+        rate = (networkBytes - sampledBytes) / elapsed;
+        sampledBytes = networkBytes;
+        sampledAt = now;
+      }
+      const percent = Math.floor((bytes / total) * 100);
+      shell.dataset.downloading = "";
+      shell.style.setProperty("--boot-download-progress", percent + "%");
+      const progress = percent + "%";
+      if (rate === undefined) {
+        stats.textContent = progress;
+        return;
+      }
+      const speed = rate >= 1000 ? (rate / 1000).toFixed(1) + " MB/s" : Math.round(rate) + " KB/s";
+      stats.textContent = progress + " · " + speed + "（解压后）";
+    }
+
+    function update(event) {
+      const data = event.data;
+      if (event.source !== serviceWorker.controller || data?.type !== progressMessage)
+        return;
+      const size = urls.get(data.url);
+      if (!size || !Number.isFinite(data.loaded)) return;
+      const previous = loaded.get(data.url) || 0;
+      const received = data.cached ? size : Math.min(size, data.loaded);
+      if (received <= previous) return;
+      const delta = received - previous;
+      loaded.set(data.url, received);
+      bytes += delta;
+      lastActivity = performance.now();
+      if (!data.cached) {
+        networkBytes += delta;
+        if (timer === undefined) timer = setInterval(paint, 500);
+      }
+      paint();
+    }
+
+    function stop() {
+      clearInterval(timer);
+      serviceWorker.removeEventListener("message", update);
+      observer.disconnect();
+      delete shell.dataset.downloading;
+      shell.style.removeProperty("--boot-download-progress");
+      stats.textContent = "";
+    }
+
+    const observer = new MutationObserver(() => {
+      if (shell.dataset.state === "failed" ||
+          window.__pocketStartupTrace?.some(stage => stage.stage === "resources" && stage.status !== "running"))
+        stop();
+    });
+    observer.observe(shell, { attributes: true, attributeFilter: ["data-state"], childList: true, subtree: true });
+    serviceWorker.addEventListener("message", update);
+    return { stop, lastActivity: () => lastActivity };
+  }
+
   function link(rel, href) {
     const element = document.createElement("link");
     element.rel = rel;
@@ -394,8 +538,10 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
     return links;
   }
 
-  function startSite(alreadyPreloaded) {
-    if (!alreadyPreloaded) preload(path);
+  function startSite(monitored) {
+    if (monitored) watchDownload(path, false);
+    document.head.append(link("modulepreload", path + entry));
+    preload(path);
     const script = document.createElement("script");
     script.type = "module";
     script.crossOrigin = "anonymous";
@@ -432,8 +578,10 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
     }
   }
 
-  async function loadCdn(base) {
+  async function loadCdn(base, monitored) {
     await probe(base + entry);
+    const download = monitored ? watchDownload(base, true) : undefined;
+    const started = performance.now();
     const preloaded = preload(base);
     const style = link("stylesheet", base + "application-iHM3jX1F.css");
     const styleReady = new Promise((resolve, reject) => {
@@ -450,7 +598,10 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
           styleReady,
         ]),
         new Promise((_, reject) => {
-          timer = setTimeout(() => reject(Error("CDN load timed out")), 20000);
+          timer = setInterval(() => {
+            if (performance.now() - (download?.lastActivity() ?? started) >= 20000)
+              reject(Error("CDN load timed out"));
+          }, 1000);
         }),
       ]);
       if (typeof app.e0?.mountApplication !== "function")
@@ -461,20 +612,21 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
       preloaded.forEach((element) => element.remove());
       throw error;
     } finally {
-      clearTimeout(timer);
+      clearInterval(timer);
+      download?.stop();
     }
   }
 
-  async function startTrial(base) {
+  async function startTrial(base, monitored) {
     const trial = measure("pending");
     let app;
     try {
-      app = await loadCdn(base);
+      app = await loadCdn(base, monitored);
     } catch (error) {
       trial.source = "fallback";
       trial.fallback = error instanceof Error ? error.name + ": " + error.message : "CDN unavailable";
       trial.fallbackMs = Math.round(performance.now());
-      startSite(false);
+      startSite(monitored);
       return;
     }
 
@@ -498,17 +650,18 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
     }
   }
 
+  const worker = prepareWorker();
   if (mode === "1") {
     const cdn = "https://cdn.jsdelivr.net";
     const base = cdn + "/gh/pocket-mappori/pocket-mappori.github.io@f99a412ca9af0e439e1f48006515353f4536ee8b/docs/play/" + path.slice(2);
     document.head.append(link("preconnect", cdn));
-    document.addEventListener("DOMContentLoaded", () => { void startTrial(base); }, { once: true });
+    document.addEventListener("DOMContentLoaded", async () => {
+      await startTrial(base, await worker);
+    }, { once: true });
   } else {
-    document.head.append(link("modulepreload", path + entry));
-    preload(path);
-    document.addEventListener("DOMContentLoaded", () => {
+    document.addEventListener("DOMContentLoaded", async () => {
       if (mode === "0") measure("site");
-      startSite(true);
+      startSite(await worker);
     }, { once: true });
   }
 })();
@@ -540,7 +693,10 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
 <div class="startup-readout">
 <div id="startup-progress-track" class="startup-progress-track" aria-hidden="true"></div>
 <progress id="startup-progress" value="0" max="3" aria-label="启动进度"></progress>
-<div class="startup-status"><p id="startup-phase" role="status">准备游戏资料…</p><small id="startup-count" aria-hidden="true">0 / 3</small></div>
+<div class="startup-status">
+  <p id="startup-phase" role="status">准备游戏资料…</p><small id="startup-count" aria-hidden="true">0 / 3</small>
+  <p id="startup-download-phase" role="status">下载游戏资料…</p><small id="startup-download-stats"></small>
+</div>
 </div>
 <div id="startup-actions" class="startup-actions">
 <button id="startup-compat" type="button" hidden>兼容启动</button>
@@ -558,10 +714,5 @@ window.__pocketStartupWatchdog=window.setTimeout(()=>{if(!document.getElementByI
 document.getElementById('startup-retry').addEventListener('click',()=>location.reload());
 document.getElementById('startup-export').addEventListener('click',()=>{try{const raw=localStorage.getItem('pocket-wander:save:v1');if(!raw)throw Error();const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='Pocket-Mappori-原始存档.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),0);}catch{document.getElementById('startup-phase').textContent='无法读取本地进度，请检查浏览器存储权限。';}});
 window.addEventListener('error',(event)=>{if(!(event.target instanceof HTMLScriptElement)||event.target.type!=='module')return;clearTimeout(window.__pocketStartupWatchdog);window.__pocketRevealStartupLog?.();document.getElementById('startup-phase').textContent='游戏入口资源未能加载，请重试。';document.getElementById('startup-shell').dataset.state='failed';document.getElementById('startup-progress').hidden=true;document.getElementById('startup-retry').hidden=false;window.__pocketRevealCompatibility();},true);
-</script>
-<script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./service-worker.js', { updateViaCache: 'none' }).catch(() => {});
-}
 </script>
 </body></html>
