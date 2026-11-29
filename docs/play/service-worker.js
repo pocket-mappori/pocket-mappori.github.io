@@ -1,15 +1,15 @@
 const CACHE_PREFIX = "pocket-mappori-public-";
-const CACHE_NAME = CACHE_PREFIX + "1780-20261129c-full";
+const CACHE_NAME = CACHE_PREFIX + "1780-20261129d-full";
 const SCOPE_URL = new URL(self.registration.scope);
-const ASSET_PATH = new URL("./assets/full-1780-20261129c/", SCOPE_URL).pathname;
-const CDN_PATH = new URL("https://cdn.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@f99a412ca9af0e439e1f48006515353f4536ee8b/docs/play/assets/full-1780-20261129c/");
+const ASSET_PATH = new URL("./assets/full-1780-20261129d/", SCOPE_URL).pathname;
+const CDN_PATH = new URL("https://cdn.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@dbce6bcfb42b574685369c0926a89376a67b6c39/docs/play/assets/full-1780-20261129d/");
 const PROGRESS_MESSAGE = "pocket-startup-download-v1";
 const STARTUP_FILES = new Set([
-  "index-Cj1lFFut.js",
-  "trace-BnEFz8bz.js",
-  "application-DkaEqX43.js",
-  "giftDevice-CSsWSMHq.js",
-  "application-iHM3jX1F.css",
+  "index-DH-MiN9X.js",
+  "trace-Dc9cp0Fl.js",
+  "application-Dc_zr5K4.js",
+  "giftDevice-C4ZUgPoF.js",
+  "application-DCaJa8I4.css",
 ]);
 const ENTRY_PATHS = new Set(
   ["./", "./index.html", "./compat.html"].map((path) => new URL(path, SCOPE_URL).pathname),

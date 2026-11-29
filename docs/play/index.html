@@ -399,20 +399,20 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
 <script>
 (() => {
   const mode = new URLSearchParams(location.search).get("cdn");
-  const path = "./assets/full-1780-20261129c/";
-  const entry = "index-Cj1lFFut.js";
+  const path = "./assets/full-1780-20261129d/";
+  const entry = "index-DH-MiN9X.js";
   const preloads = [
-    "trace-BnEFz8bz.js",
-    "application-DkaEqX43.js",
-    "giftDevice-CSsWSMHq.js",
+    "trace-Dc9cp0Fl.js",
+    "application-Dc_zr5K4.js",
+    "giftDevice-C4ZUgPoF.js",
   ];
 
   const downloadSizes = new Map([
     [entry, 811],
-    ["trace-BnEFz8bz.js", 61496],
-    ["application-DkaEqX43.js", 1720793],
-    ["giftDevice-CSsWSMHq.js", 14721347],
-    ["application-iHM3jX1F.css", 457619],
+    ["trace-Dc9cp0Fl.js", 61496],
+    ["application-Dc_zr5K4.js", 1750187],
+    ["giftDevice-C4ZUgPoF.js", 14740249],
+    ["application-DCaJa8I4.css", 458122],
   ]);
   const progressMessage = "pocket-startup-download-v1";
 
@@ -550,7 +550,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
   }
 
   function measure(source) {
-    const trial = { build: "full-1780-20261129c", source };
+    const trial = { build: "full-1780-20261129d", source };
     window.__pocketCdnTrial = trial;
     const observer = new MutationObserver(() => {
       if (document.getElementById("startup-shell")) return;
@@ -583,7 +583,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
     const download = monitored ? watchDownload(base, true) : undefined;
     const started = performance.now();
     const preloaded = preload(base);
-    const style = link("stylesheet", base + "application-iHM3jX1F.css");
+    const style = link("stylesheet", base + "application-DCaJa8I4.css");
     const styleReady = new Promise((resolve, reject) => {
       style.onload = resolve;
       style.onerror = () => reject(Error("CDN stylesheet unavailable"));
@@ -593,8 +593,8 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
     try {
       const [app, trace] = await Promise.race([
         Promise.all([
-          import(base + "application-DkaEqX43.js"),
-          import(base + "trace-BnEFz8bz.js"),
+          import(base + "application-Dc_zr5K4.js"),
+          import(base + "trace-Dc9cp0Fl.js"),
           styleReady,
         ]),
         new Promise((_, reject) => {
@@ -604,9 +604,9 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
           }, 1000);
         }),
       ]);
-      if (typeof app.e0?.mountApplication !== "function")
+      if (typeof app.e1?.mountApplication !== "function")
         throw Error("CDN application entry incompatible");
-      return { mount: app.e0.mountApplication, trace };
+      return { mount: app.e1.mountApplication, trace };
     } catch (error) {
       style.remove();
       preloaded.forEach((element) => element.remove());
@@ -653,7 +653,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
   const worker = prepareWorker();
   if (mode === "1") {
     const cdn = "https://cdn.jsdelivr.net";
-    const base = cdn + "/gh/pocket-mappori/pocket-mappori.github.io@f99a412ca9af0e439e1f48006515353f4536ee8b/docs/play/" + path.slice(2);
+    const base = cdn + "/gh/pocket-mappori/pocket-mappori.github.io@dbce6bcfb42b574685369c0926a89376a67b6c39/docs/play/" + path.slice(2);
     document.head.append(link("preconnect", cdn));
     document.addEventListener("DOMContentLoaded", async () => {
       await startTrial(base, await worker);
