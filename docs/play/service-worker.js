@@ -1,20 +1,20 @@
 const CACHE_PREFIX = "pocket-mappori-public-";
-const CACHE_NAME = CACHE_PREFIX + "1780-20261129e-full";
+const CACHE_NAME = CACHE_PREFIX + "1780-20261129f-full";
 const SCOPE_URL = new URL(self.registration.scope);
-const ASSET_PATH = new URL("./assets/full-1780-20261129e/", SCOPE_URL).pathname;
-const CDN_PATH = new URL("https://cdn.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@68e4c54be7f014a897366a7a3b361be479976186/docs/play/assets/full-1780-20261129e/");
+const ASSET_PATH = new URL("./assets/full-1780-20261129f/", SCOPE_URL).pathname;
+const CDN_PATH = new URL("https://cdn.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@d860d7f5bc687bdd01d02f98aef9d87179703f96/docs/play/assets/full-1780-20261129f/");
 const PROGRESS_MESSAGE = "pocket-startup-download-v1";
 const STARTUP_FILES = new Set([
-  "index-BUbCWyeq.js",
-  "trace-CNb_aP0h.js",
-  "application-CIi63PgU.js",
-  "giftDevice-ClwNwRbP.js",
+  "index--L3uLDZu.js",
+  "trace-BiJv3q8I.js",
+  "application-Cv9WKhg-.js",
+  "giftDevice-6imTPBa_.js",
   "application-DCaJa8I4.css",
 ]);
-const PREVIOUS_CACHE = CACHE_PREFIX + "1780-20261129d-full";
-const PREVIOUS_SITE = new URL("./assets/full-1780-20261129d/", SCOPE_URL);
-const PREVIOUS_CDN = new URL("https://cdn.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@dbce6bcfb42b574685369c0926a89376a67b6c39/docs/play/assets/full-1780-20261129d/");
-importScripts("./assets/full-1780-20261129e/upgrade-map.js");
+const PREVIOUS_CACHE = CACHE_PREFIX + "1780-20261129e-full";
+const PREVIOUS_SITE = new URL("./assets/full-1780-20261129e/", SCOPE_URL);
+const PREVIOUS_CDN = new URL("https://cdn.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@68e4c54be7f014a897366a7a3b361be479976186/docs/play/assets/full-1780-20261129e/");
+importScripts("./assets/full-1780-20261129f/upgrade-map.js");
 
 // Read only from an already installed previous release. A first visit goes straight to the full asset.
 async function fromPrevious(request, monitor) {
