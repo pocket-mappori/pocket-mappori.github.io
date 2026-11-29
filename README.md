@@ -73,9 +73,9 @@
 
 ## 版权与使用提示
 
-- 本项目是社区同人作品。宝可梦相关名称、角色、商标和版权素材的权利归各自权利人。公开网页版采用占位图显示原作精灵。
+- 口袋漫图是社区同人作品。宝可梦相关名称、角色、商标和素材的权利归各自权利人。
 - 项目自有代码及原创图形遵循仓库的 MIT 许可。第三方资料、地图和组件遵循各自许可。地图数据署名 OpenStreetMap contributors，街道底图由 VersaTiles 提供。[项目许可](LICENSE) · [第三方来源与署名](https://pocket-mappori.github.io/licenses.html)
-- 提交贡献、发布衍生版本或分享截图时，请先核对使用与再发布权限。请勿把未经授权的图片、声音、标志等提交到仓库、附件或分发包中。权利人可通过 GitHub 的版权流程联系处理。[GitHub 版权申诉流程](https://docs.github.com/en/site-policy/content-removal-policies/guide-to-submitting-a-dmca-takedown-notice)
+- 请先确认第三方素材的使用和再发布权限，并遵守许可及署名要求。请勿上传或传播未经授权的图片、音频和标志。权利人可通过 GitHub 的版权流程联系处理。[GitHub 版权申诉流程](https://docs.github.com/en/site-policy/content-removal-policies/guide-to-submitting-a-dmca-takedown-notice)
 
 ## 版本与反馈
 
