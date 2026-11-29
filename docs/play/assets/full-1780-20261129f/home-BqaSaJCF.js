@@ -1,0 +1,1 @@
+import{j as s,aA as i}from"./application-Cv9WKhg-.js";import{bH as m}from"./giftDevice-6imTPBa_.js";function t({powers:l}){return s.jsx("ul",{className:"meal-power-list","aria-label":"食力",children:l.map(({power:a,type:r,level:e})=>s.jsxs("li",{children:[s.jsx("strong",{children:m[a]}),r&&s.jsx(i,{type:r}),s.jsxs("small",{children:["Lv.",e]})]},a))})}export{t as M};
