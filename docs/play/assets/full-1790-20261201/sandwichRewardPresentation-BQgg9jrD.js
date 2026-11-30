@@ -1,0 +1,1 @@
+import{ae as d,af as s}from"./giftDevice-Co-e1Mgr.js";function u(e,i){const o=e.home?.cuisine?.unlocked,n=i.home?.cuisine?.unlocked.find(c=>!o?.includes(c));return n===void 0?void 0:d(s(n))?.name}export{u as n};
