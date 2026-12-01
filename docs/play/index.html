@@ -399,24 +399,24 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
 <script>
 (() => {
   const mode = new URLSearchParams(location.search).get("cdn");
-  const path = "./assets/full-1790-20261201/";
-  const entry = "index-DNSD4PlF.js";
+  const path = "./assets/full-1791-20261201/";
+  const entry = "index-BQhXvG8p.js";
   const preloads = [
-    "trace-DFjfYBRz.js",
-    "application-CL8mTWnQ.js",
-    "giftDevice-Co-e1Mgr.js",
+    "trace-B_O5dula.js",
+    "application-r-AcfUl3.js",
+    "webTradeJournal-CSm_Ds_4.js",
   ];
 
   const downloadSizes = new Map([
-    [entry, 811],
-    ["trace-DFjfYBRz.js", 61775],
-    ["application-CL8mTWnQ.js", 1887822],
-    ["giftDevice-Co-e1Mgr.js", 14802505],
-    ["application-g_HlNJOG.css", 455975],
+    [entry, 816],
+    ["trace-B_O5dula.js", 61780],
+    ["application-r-AcfUl3.js", 1903195],
+    ["webTradeJournal-CSm_Ds_4.js", 14850461],
+    ["application-BiH6k7aT.css", 463371],
   ]);
   const progressMessage = "pocket-startup-download-v1";
 
-  const workerVersion = "pocket-mappori-public-1790-20261201-full";
+  const workerVersion = "pocket-mappori-public-1791-20261201-full";
   function prepareWorker() {
     let serviceWorker;
     try {
@@ -442,7 +442,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
       }
       serviceWorker.addEventListener("controllerchange", connect);
       serviceWorker.addEventListener("message", check);
-      serviceWorker.register("./service-worker.js?build=full-1790-20261201", { updateViaCache: "none" }).then(connect).catch(() => done(false));
+      serviceWorker.register("./service-worker.js?build=full-1791-20261201", { updateViaCache: "none" }).then(connect).catch(() => done(false));
       connect();
     });
   }
@@ -551,7 +551,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
   }
 
   function measure(source) {
-    const trial = { build: "full-1790-20261201", source };
+    const trial = { build: "full-1791-20261201", source };
     window.__pocketCdnTrial = trial;
     const observer = new MutationObserver(() => {
       if (document.getElementById("startup-shell")) return;
@@ -584,7 +584,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
     const download = monitored ? watchDownload(base, true) : undefined;
     const started = performance.now();
     const preloaded = preload(base);
-    const style = link("stylesheet", base + "application-g_HlNJOG.css");
+    const style = link("stylesheet", base + "application-BiH6k7aT.css");
     const styleReady = new Promise((resolve, reject) => {
       style.onload = resolve;
       style.onerror = () => reject(Error("CDN stylesheet unavailable"));
@@ -594,8 +594,8 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
     try {
       const [app, trace] = await Promise.race([
         Promise.all([
-          import(base + "application-CL8mTWnQ.js"),
-          import(base + "trace-DFjfYBRz.js"),
+          import(base + "application-r-AcfUl3.js"),
+          import(base + "trace-B_O5dula.js"),
           styleReady,
         ]),
         new Promise((_, reject) => {
@@ -605,9 +605,9 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
           }, 1000);
         }),
       ]);
-      if (typeof app.fa?.mountApplication !== "function")
+      if (typeof app.fi?.mountApplication !== "function")
         throw Error("CDN application entry incompatible");
-      return { mount: app.fa.mountApplication, trace };
+      return { mount: app.fi.mountApplication, trace };
     } catch (error) {
       style.remove();
       preloaded.forEach((element) => element.remove());
@@ -654,7 +654,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
   const worker = prepareWorker();
   if (mode === "1") {
     const cdn = "https://cdn.jsdelivr.net";
-    const base = cdn + "/gh/pocket-mappori/pocket-mappori.github.io@c6ab3e0b68513da29bd0dbb36781d1fabef46457/docs/play/" + path.slice(2);
+    const base = cdn + "/gh/pocket-mappori/pocket-mappori.github.io@197ee3879c35f70f3f55e54d8da7b9138895ce7d/docs/play/" + path.slice(2);
     document.head.append(link("preconnect", cdn));
     document.addEventListener("DOMContentLoaded", async () => {
       await startTrial(base, await worker);
@@ -667,11 +667,12 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
   }
 })();
 </script>
-<meta name="pocket-mappori-version" content="1.7.9.0">
+<meta name="pocket-mappori-version" content="1.7.9.1">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/icon-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="口袋漫图">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 </head>
 <body>
 <section id="startup-shell" class="startup1813" aria-label="启动游戏">
