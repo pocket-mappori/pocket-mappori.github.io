@@ -1,0 +1,1 @@
+import{aj as d,ak as s}from"./webTradeJournal-CSm_Ds_4.js";function u(e,i){const o=e.home?.cuisine?.unlocked,n=i.home?.cuisine?.unlocked.find(c=>!o?.includes(c));return n===void 0?void 0:d(s(n))?.name}export{u as n};
