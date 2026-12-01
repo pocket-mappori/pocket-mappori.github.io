@@ -1,16 +1,16 @@
 {
   "version": "1.7.9.1",
   "edition": "full-catalog-web",
-  "build": "full-1791-20261201-link",
+  "build": "full-1791-20261201-friends",
   "speciesCount": 1025,
   "entries": {
     "index.html": {
-      "path": "play/assets/full-1791-20261201-link/index-D9LBwxer.js",
-      "sha256": "075a58f48d823e4ffb05587103f8304b162aaf5f07707e636ea3b816fe8a58e4"
+      "path": "play/assets/full-1791-20261201-friends/index-CZ_xsaHp.js",
+      "sha256": "85985c12b2272e818e4902cfb64fed3f4eacd3a52f4e9074b5f84c324dfeca77"
     },
     "compat.html": {
-      "path": "play/assets/full-1791-20261201-link/compat-B2YvXncB.js",
-      "sha256": "85e1d08ac37715e7954fe3a24ddf115f3fef2b285af9dc42638ae7200fe5b4ed"
+      "path": "play/assets/full-1791-20261201-friends/compat-Cf2kQYYG.js",
+      "sha256": "80c81b254ea8e1f44cfbc8fe53f5dc52331bfd68d4fcfa239e10e4df24642b99"
     }
   }
 }

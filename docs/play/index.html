@@ -399,24 +399,24 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
 <script>
 (() => {
   const mode = new URLSearchParams(location.search).get("cdn");
-  const path = "./assets/full-1791-20261201-link/";
-  const entry = "index-D9LBwxer.js";
+  const path = "./assets/full-1791-20261201-friends/";
+  const entry = "index-CZ_xsaHp.js";
   const preloads = [
-    "trace-C_Mp5Xmi.js",
-    "application-CC6Uu34v.js",
-    "webTradeJournal-Bhnblp5j.js",
+    "trace-CoSeLuQ1.js",
+    "application-BvjhBLtt.js",
+    "webTradeJournal-De0emRGg.js",
   ];
 
   const downloadSizes = new Map([
     [entry, 816],
-    ["trace-C_Mp5Xmi.js", 61780],
-    ["application-CC6Uu34v.js", 1909678],
-    ["webTradeJournal-Bhnblp5j.js", 14847349],
-    ["application-CqpbHotV.css", 464137],
+    ["trace-CoSeLuQ1.js", 61780],
+    ["application-BvjhBLtt.js", 1912768],
+    ["webTradeJournal-De0emRGg.js", 14852494],
+    ["application-D1uCWep4.css", 464465],
   ]);
   const progressMessage = "pocket-startup-download-v1";
 
-  const workerVersion = "pocket-mappori-public-1791-20261201-link-full";
+  const workerVersion = "pocket-mappori-public-1791-20261201-friends-full";
   function prepareWorker() {
     let serviceWorker;
     try {
@@ -442,7 +442,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
       }
       serviceWorker.addEventListener("controllerchange", connect);
       serviceWorker.addEventListener("message", check);
-      serviceWorker.register("./service-worker.js?build=full-1791-20261201-link", { updateViaCache: "none" }).then(connect).catch(() => done(false));
+      serviceWorker.register("./service-worker.js?build=full-1791-20261201-friends", { updateViaCache: "none" }).then(connect).catch(() => done(false));
       connect();
     });
   }
@@ -551,7 +551,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
   }
 
   function measure(source) {
-    const trial = { build: "full-1791-20261201-link", source };
+    const trial = { build: "full-1791-20261201-friends", source };
     window.__pocketCdnTrial = trial;
     const observer = new MutationObserver(() => {
       if (document.getElementById("startup-shell")) return;
@@ -584,7 +584,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
     const download = monitored ? watchDownload(base, true) : undefined;
     const started = performance.now();
     const preloaded = preload(base);
-    const style = link("stylesheet", base + "application-CqpbHotV.css");
+    const style = link("stylesheet", base + "application-D1uCWep4.css");
     const styleReady = new Promise((resolve, reject) => {
       style.onload = resolve;
       style.onerror = () => reject(Error("CDN stylesheet unavailable"));
@@ -594,8 +594,8 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
     try {
       const [app, trace] = await Promise.race([
         Promise.all([
-          import(base + "application-CC6Uu34v.js"),
-          import(base + "trace-C_Mp5Xmi.js"),
+          import(base + "application-BvjhBLtt.js"),
+          import(base + "trace-CoSeLuQ1.js"),
           styleReady,
         ]),
         new Promise((_, reject) => {
@@ -654,7 +654,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
   const worker = prepareWorker();
   if (mode === "1") {
     const cdn = "https://cdn.jsdelivr.net";
-    const base = cdn + "/gh/pocket-mappori/pocket-mappori.github.io@bc32695dccacbd99e9e92c95d1913c0b7f34573f/docs/play/" + path.slice(2);
+    const base = cdn + "/gh/pocket-mappori/pocket-mappori.github.io@0e4c4116b219bee29ad430c11be1205453fa43a3/docs/play/" + path.slice(2);
     document.head.append(link("preconnect", cdn));
     document.addEventListener("DOMContentLoaded", async () => {
       await startTrial(base, await worker);
