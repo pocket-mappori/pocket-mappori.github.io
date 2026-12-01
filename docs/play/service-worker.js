@@ -1,21 +1,21 @@
-importScripts('./portrait-cache-worker.js?build=full-1791-20261201');
+importScripts('./portrait-cache-worker.js?build=full-1791-20261201-rooms');
 const CACHE_PREFIX = "pocket-mappori-public-";
-const CACHE_NAME = CACHE_PREFIX + "1791-20261201-full";
+const CACHE_NAME = CACHE_PREFIX + "1791-20261201-rooms-full";
 const SCOPE_URL = new URL(self.registration.scope);
-const ASSET_PATH = new URL("./assets/full-1791-20261201/", SCOPE_URL).pathname;
-const CDN_PATH = new URL("https://cdn.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@197ee3879c35f70f3f55e54d8da7b9138895ce7d/docs/play/assets/full-1791-20261201/");
+const ASSET_PATH = new URL("./assets/full-1791-20261201-rooms/", SCOPE_URL).pathname;
+const CDN_PATH = new URL("https://cdn.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@b1b51d2d8d693b6b29f982cb8673207ab734d2a8/docs/play/assets/full-1791-20261201-rooms/");
 const PROGRESS_MESSAGE = "pocket-startup-download-v1";
 const STARTUP_FILES = new Set([
-  "index-BQhXvG8p.js",
-  "trace-B_O5dula.js",
-  "application-r-AcfUl3.js",
-  "webTradeJournal-CSm_Ds_4.js",
-  "application-BiH6k7aT.css",
+  "index-CmobYU2s.js",
+  "trace-D9Ti8PXj.js",
+  "application-B2VMuAgF.js",
+  "webTradeJournal-Cl9COaVL.js",
+  "application-CqpbHotV.css",
 ]);
-const PREVIOUS_CACHE = CACHE_PREFIX + "1790-20261201-full";
-const PREVIOUS_SITE = new URL("./assets/full-1790-20261201/", SCOPE_URL);
-const PREVIOUS_CDN = new URL("https://cdn.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@c6ab3e0b68513da29bd0dbb36781d1fabef46457/docs/play/assets/full-1790-20261201/");
-importScripts("./assets/full-1791-20261201/upgrade-map.js");
+const PREVIOUS_CACHE = CACHE_PREFIX + "1791-20261201-full";
+const PREVIOUS_SITE = new URL("./assets/full-1791-20261201/", SCOPE_URL);
+const PREVIOUS_CDN = new URL("https://cdn.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@197ee3879c35f70f3f55e54d8da7b9138895ce7d/docs/play/assets/full-1791-20261201/");
+importScripts("./assets/full-1791-20261201-rooms/upgrade-map.js");
 
 // Read only from an already installed previous release. A first visit goes straight to the full asset.
 async function fromPrevious(request, monitor) {
