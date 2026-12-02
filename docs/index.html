@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
   <meta name="theme-color" content="#10291f">
   <meta name="description" content="口袋漫图。沿真实街道探索，投球捕捉，收集图鉴，编队挑战道馆。">
   <link rel="icon" href="/play/favicon.svg" type="image/svg+xml">
@@ -170,6 +171,19 @@
       text-indent: .11em;
       text-decoration: none;
       transition: background-color 160ms ease, transform 160ms ease;
+    }
+
+    .community-group {
+      margin-block-start: .75rem;
+      color: var(--secondary);
+      font-size: .9375rem;
+      line-height: 1.5;
+    }
+    .community-group span {
+      color: var(--paper);
+      font-variant-numeric: tabular-nums;
+      -webkit-user-select: all;
+      user-select: all;
     }
 
     .play:active { transform: translateY(1px); }
@@ -346,7 +360,7 @@
       .play { border: 2px solid LinkText; }
       .close { border: 1px solid ButtonText; }
     }
-  </style>
+  details.release summary{cursor:pointer;min-height:44px;line-height:1.5;padding:.65rem 0;color:var(--lime);font-weight:650} details.release summary:focus-visible{outline:2px solid currentColor} </style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主页内容</a>
@@ -359,6 +373,7 @@
         <p class="wordmark" lang="en">Pocket Mappori</p>
         <p class="summary">真实街道探索 <span aria-hidden="true">·</span> <strong>1,025</strong> 种宝可梦图鉴</p>
         <a class="play" href="/play/">开始游戏</a>
+        <p class="community-group">游戏交流群 <span>1124193406</span></p>
         <nav class="text-links" aria-label="游戏信息">
           <a class="minor-link" href="#features">玩法说明</a>
           <a class="minor-link" href="#updates">版本记录</a>
@@ -413,37 +428,10 @@
         <h2 id="updates-title" tabindex="-1">版本记录</h2>
         <button class="close" type="button" aria-label="关闭版本记录">×</button>
       </header>
-      <section class="release">
-        <time datetime="2026-12-01">2026 年 12 月 1 日</time>
-        <h3>1.7.9.1 · 新手教程与网页玩法</h3>
-        <ul>
-          <li>官网改为简洁首页，从同一入口开始游戏、查看玩法和版本记录。</li>
-          <li>新增新手教程。托马斯博士带你挑选初代伙伴、捕捉皮卡丘，灰白博士介绍洛托姆手机，群星无梦带你编队和认识对战中心。</li>
-          <li>保留短码离线转赠。在「联网交换」或「好友对战」创建双人房，把 10 位房间码发给好友即可互换宝可梦或进行单打、双打。修复了部分大陆网络创建房间时连接超时的问题。</li>
-          <li>网页版运动可在页面可见时计步。安卓 Chrome 安装到桌面后也能在首次操作时进入全屏，设置顶部可手动切换。iPhone 从主屏幕启动时适配状态栏安全区。</li>
-          <li>好友对战的房间、备战和开场展示双方训练家。单打和双打可使用已解锁的四种对战系统；使用战斗药品会消耗自己的库存，每次占用一方的整个回合。</li>
-          <li>联网交换支持按捕获时间、等级、图鉴编号、稀有度或个体值排序。点宝可梦可先看能力，再决定是否出示。</li>
-          <li>修复导入离线素材后部分宝可梦动图无法加载的问题。盒子、图鉴、导航器等界面统一显示加载转圈，图片就绪后播放宝可梦入场动画。</li>
-          <li>家园工坊可撤销未完成的订单，并在确认前查看退款。修复新开的太晶化洞和极巨化洞胜利后捕获时的性格判定。</li>
-        </ul>
-      </section>
-      <section class="release">
-        <time datetime="2026-12-01">2026 年 12 月 1 日</time>
-        <h3>1.7.9.0 · 洛托姆手机与水边垂钓</h3>
-        <ul>
-          <li>📱 洛托姆手机上线，家园、图鉴、任务手册和宝可梦导航器都能从底栏打开。</li>
-          <li>🎣 在家园制作钓竿，到水域 500 米内抛竿。除了宝可梦，也有机会钓到道具和寻宝珠。</li>
-          <li>🌿 野生宝可梦会觅食、追逐和小睡。趁它熟睡时首次投中，捕获概率提高至平时的 1.5 倍。</li>
-          <li>🛠️ 家园制作支持搜索和筛选配方，点选图标即可查看材料、调整数量。</li>
-          <li>⚔️ 新开野外头目战的体力提高至五倍。修复部分对手和极巨洞首领容易反复使用第一招的问题。</li>
-          <li>✨ 地图上的宝可梦会在立绘就绪后出现。图鉴和资料页用小转圈提示加载。看过的图片会缓存，已导入的离线素材包也能直接沿用。定位移动更平滑，修复退出捕捉时偶尔闪现的问号；捕获成功和洞窟获胜时，背景音乐会淡出再恢复。</li>
-        </ul>
-      </section>
-      <section class="release">
-        <time datetime="2026-11-29">2026 年 11 月 29 日</time>
-        <h3>1.7.8.0 · 公开网页版</h3>
-        <p>开放完整图鉴和兼容启动入口，支持导入原有 JSON 存档。</p>
-      </section>
+<details class="release" open><summary>1.7.9.2 · 私人鱼塘、对战记录与跨端好友房间</summary><time datetime="2026-12-02">2026-12-02</time><h3>新增与调整</h3><ul><li>地图上可以建私人鱼塘，每座需要 60 木材和 80 石料，每份存档最多 3 座。带上钓竿，在鱼塘 500 米内即可垂钓。</li><li>对战中点战斗信息框，或在本场结算页点「对战记录」，可以逐回合查看战况。</li><li>安卓和网页玩家可使用同一房间码交换宝可梦，或进行好友单打、双打。</li><li>开启自动全屏后，点地图可以重新进入全屏。游戏内返回时保留全屏，设置的全屏按钮移到关闭按钮左侧。</li><li>图片 JSON 素材包支持到 64 MiB，导入时分批校验并显示进度。启动和切换画面时优先加载当前需要的图片。</li><li>官网版本记录可按版本展开，默认显示最新一期。</li></ul><h3>问题修复</h3><ul><li>修复网页版对战在常速下没有音效、需要切换倍速才响的问题。</li><li>修复追踪列表中宝可梦图片遮住图鉴编号的问题。</li><li>修复联网交换后覆盖导入另一份存档时，已交换的宝可梦可能残留的问题。交换记录随存档恢复。</li><li>修复部分旧对战断点在洞窟结算记录达到上限后无法读取进度的问题。</li><li>新生成的太晶和极巨洞窟中，玛纳霏首领移除「潜水」。</li><li>定位失败时显示具体原因，街道底图可在网络恢复后重试。</li><li>调整 Safari 页面滑动、捕捉界面下滑返回、安卓菜单返回和联网房间退出手势，减少误退。</li></ul></details>
+<details class="release"><summary>1.7.9.1 · 新手教程与网页玩法</summary><time datetime="2026-12-01">2026-12-01</time><ul><li>官网改为简洁首页，从同一入口开始游戏、查看玩法和版本记录。</li><li>新增新手教程。托马斯博士带你挑选初代伙伴、捕捉皮卡丘，灰白博士介绍洛托姆手机，群星无梦带你编队和认识对战中心。</li><li>保留短码离线转赠。在「联网交换」或「好友对战」创建双人房，把 10 位房间码发给好友即可互换宝可梦或进行单打、双打。修复了部分大陆网络创建房间时连接超时的问题。</li><li>网页版运动可在页面可见时计步。安卓 Chrome 安装到桌面后也能在首次操作时进入全屏，设置顶部可手动切换。iPhone 从主屏幕启动时适配状态栏安全区。</li><li>好友对战的房间、备战和开场展示双方训练家。单打和双打可使用已解锁的四种对战系统；使用战斗药品会消耗自己的库存，每次占用一方的整个回合。</li><li>联网交换支持按捕获时间、等级、图鉴编号、稀有度或个体值排序。点宝可梦可先看能力，再决定是否出示。</li><li>修复导入离线素材后部分宝可梦动图无法加载的问题。盒子、图鉴、导航器等界面统一显示加载转圈，图片就绪后播放宝可梦入场动画。</li><li>家园工坊可撤销未完成的订单，并在确认前查看退款。修复新开的太晶化洞和极巨化洞胜利后捕获时的性格判定。</li></ul></details>
+<details class="release"><summary>1.7.9.0 · 洛托姆手机与水边垂钓</summary><time datetime="2026-12-01">2026-12-01</time><ul><li>📱 洛托姆手机上线，家园、图鉴、任务手册和宝可梦导航器都能从底栏打开。</li><li>🎣 在家园制作钓竿，到水域 500 米内抛竿。除了宝可梦，也有机会钓到道具和寻宝珠。</li><li>🌿 野生宝可梦会觅食、追逐和小睡。趁它熟睡时首次投中，捕获概率提高至平时的 1.5 倍。</li><li>🛠️ 家园制作支持搜索和筛选配方，点选图标即可查看材料、调整数量。</li><li>⚔️ 新开野外头目战的体力提高至五倍。修复部分对手和极巨洞首领容易反复使用第一招的问题。</li><li>✨ 地图上的宝可梦会在立绘就绪后出现。图鉴和资料页用小转圈提示加载。看过的图片会缓存，已导入的离线素材包也能直接沿用。定位移动更平滑，修复退出捕捉时偶尔闪现的问号；捕获成功和洞窟获胜时，背景音乐会淡出再恢复。</li></ul></details>
+<details class="release"><summary>1.7.8.0 · 公开网页版</summary><time datetime="2026-11-29">2026-11-29</time><ul><li>开放完整图鉴和兼容启动入口，支持导入原有 JSON 存档。</li></ul></details>
     </article>
   </dialog>
 
