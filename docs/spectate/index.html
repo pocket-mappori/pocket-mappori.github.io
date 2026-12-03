@@ -2,19 +2,31 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <meta name="color-scheme" content="light dark" />
     <title>对战观战 · Pocket Mappori</title>
-    <script type="module" crossorigin src="./assets/index-6wX3lH4e.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-xtMJ3kmZ.css">
+    <script type="module" crossorigin src="./assets/index-B8lR9uxD.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CmrWkr6T.css">
     <meta name="pocket-room-service" content="https://mappori-friend-link.pages.dev">
   </head>
   <body>
-    <main class="watch-shell">
-      <nav><a href="/">Pocket Mappori</a><a href="#/">观战大厅</a></nav>
-      <h1>公开对战</h1>
-      <p id="status" role="status">正在加载观战大厅</p>
-      <section id="content"></section>
+    <main class="watch-shell" data-page="lobby">
+      <nav class="watch-nav" aria-label="观战导航">
+        <a class="watch-brand" href="/"
+          ><span class="watch-mark" aria-hidden="true"></span>Pocket Mappori</a
+        >
+        <a class="watch-home" href="#/" aria-current="page">观战大厅</a>
+      </nav>
+      <header class="watch-heading">
+        <div class="watch-heading-panel">
+          <h1 tabindex="-1">公开对战</h1>
+          <p id="status" role="status">正在加载观战大厅</p>
+        </div>
+      </header>
+      <section id="content" aria-label="公开对战"></section>
     </main>
   </body>
 </html>

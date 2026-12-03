@@ -1,16 +1,12 @@
 {
-  "version": "1.7.9.2",
+  "version": "1.7.9.3",
   "edition": "full-catalog-web",
-  "build": "full-1792-20261202",
+  "build": "full-1793-20261204",
   "speciesCount": 1025,
   "entries": {
     "index.html": {
-      "path": "play/assets/full-1792-20261202/index-DxzJ_qiv.js",
-      "sha256": "dd3145aff6350eab5ea4eaf656c1c15132ff6097e033b61bed74adefa5bcaa94"
-    },
-    "compat.html": {
-      "path": "play/assets/full-1792-20261202/compat-XPODsbbl.js",
-      "sha256": "76d2d5d54d95b4585a93978db56e1a72f62a120e1211496506e5cb4b8da37e0f"
+      "path": "play/assets/full-1793-20261204/index-C8JIb0Xr.js",
+      "sha256": "c8d02ebaf1434c387c2b777b71f00a22411231a90a8c6c08f497b255f57a33d0"
     }
   }
 }

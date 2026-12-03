@@ -399,14 +399,14 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
 <script>
 (() => {
   const mode = new URLSearchParams(location.search).get("cdn");
-  const path = "./assets/full-1792-20261202/";
-  const entry = "index-DxzJ_qiv.js";
-  const preloads = ["application-B7ZqcO8H.js", "trace-CiPxamuH.js", "webTradeJournal-CZcXKDfk.js"];
+  const path = "./assets/full-1793-20261204/";
+  const entry = "index-C8JIb0Xr.js";
+  const preloads = ["application-DYXrGtqI.js", "trace-BGvv5RYB.js", "webTradeJournal-Bx_EAWx8.js"];
 
-  const downloadSizes = new Map([["index-DxzJ_qiv.js", 816], ["application-B7ZqcO8H.js", 1922678], ["trace-CiPxamuH.js", 61780], ["webTradeJournal-CZcXKDfk.js", 13013549], ["application-5yQcWJWQ.css", 464870]]);
+  const downloadSizes = new Map([["index-C8JIb0Xr.js", 53861], ["application-DYXrGtqI.js", 1941293], ["trace-BGvv5RYB.js", 8601], ["webTradeJournal-Bx_EAWx8.js", 13082135], ["application-5MB4cpIw.css", 466312]]);
   const progressMessage = "pocket-startup-download-v1";
 
-  const workerVersion = "pocket-mappori-public-1792-20261202-full";
+  const workerVersion = "pocket-mappori-public-1793-20261204-full";
   function prepareWorker() {
     let serviceWorker;
     try {
@@ -432,7 +432,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
       }
       serviceWorker.addEventListener("controllerchange", connect);
       serviceWorker.addEventListener("message", check);
-      serviceWorker.register("./service-worker.js?build=full-1792-20261202", { updateViaCache: "none" }).then(connect).catch(() => done(false));
+      serviceWorker.register("./service-worker.js?build=full-1793-20261204", { updateViaCache: "none" }).then(connect).catch(() => done(false));
       connect();
     });
   }
@@ -541,7 +541,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
   }
 
   function measure(source) {
-    const trial = { build: "full-1792-20261202", source };
+    const trial = { build: "full-1793-20261204", source };
     window.__pocketCdnTrial = trial;
     const observer = new MutationObserver(() => {
       if (document.getElementById("startup-shell")) return;
@@ -574,7 +574,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
     const download = monitored ? watchDownload(base, true) : undefined;
     const started = performance.now();
     const preloaded = preload(base);
-    const style = link("stylesheet", base + "application-5yQcWJWQ.css");
+    const style = link("stylesheet", base + "application-5MB4cpIw.css");
     const styleReady = new Promise((resolve, reject) => {
       style.onload = resolve;
       style.onerror = () => reject(Error("CDN stylesheet unavailable"));
@@ -584,8 +584,8 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
     try {
       const [app, trace] = await Promise.race([
         Promise.all([
-          import(base + "application-B7ZqcO8H.js"),
-          import(base + "trace-CiPxamuH.js"),
+          import(base + "application-DYXrGtqI.js"),
+          import(base + "trace-BGvv5RYB.js"),
           styleReady,
         ]),
         new Promise((_, reject) => {
@@ -595,9 +595,9 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
           }, 1000);
         }),
       ]);
-      if (typeof app.fu?.mountApplication !== "function")
+      if (typeof app.fC?.mountApplication !== "function")
         throw Error("CDN application entry incompatible");
-      return { mount: app.fu.mountApplication, trace };
+      return { mount: app.fC.mountApplication, trace };
     } catch (error) {
       style.remove();
       preloaded.forEach((element) => element.remove());
@@ -644,7 +644,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
   const worker = prepareWorker();
   if (mode === "1") {
     const cdn = "https://cdn.jsdelivr.net";
-    const base = cdn + "/gh/pocket-mappori/pocket-mappori.github.io@67a10581e9c7fce5860cb97d27ea97d27b3f1087/docs/play/" + path.slice(2);
+    const base = cdn + "/gh/pocket-mappori/pocket-mappori.github.io@e5e18a0be77f962b10c5c8530bcb506acf6ad1f3/docs/play/" + path.slice(2);
     document.head.append(link("preconnect", cdn));
     document.addEventListener("DOMContentLoaded", async () => {
       await startTrial(base, await worker);
@@ -657,7 +657,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
   }
 })();
 </script>
-<meta name="pocket-mappori-version" content="1.7.9.2">
+<meta name="pocket-mappori-version" content="1.7.9.3">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"/>
@@ -692,8 +692,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
 </div>
 </div>
 <div id="startup-actions" class="startup-actions">
-<button id="startup-compat" type="button" hidden>兼容启动</button>
-<button id="startup-retry" type="button" hidden>重试</button>
+
 <button id="startup-export" type="button" hidden>导出原始存档</button>
 </div>
 <noscript>请启用 JavaScript 后重新打开游戏。</noscript>
@@ -701,12 +700,10 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
 </section>
 <div id="root" inert></div>
 <script>
-window.__pocketRevealCompatibility=()=>{if(['android','web-private','sites','pages-public'].includes('pages-public'))document.getElementById('startup-compat').hidden=false;};
-document.getElementById('startup-compat').addEventListener('click',()=>location.replace('./compat.html'));
-window.__pocketStartupWatchdog=window.setTimeout(()=>{if(!document.getElementById('startup-shell'))return;window.__pocketStartupDiagnostic?.('watchdog');window.__pocketRevealStartupLog?.();document.getElementById('startup-phase').textContent='加载时间较长，可重试或继续等待。';document.getElementById('startup-retry').hidden=false;window.__pocketRevealCompatibility();},18000);
-document.getElementById('startup-retry').addEventListener('click',()=>location.reload());
+
+window.__pocketStartupWatchdog=window.setTimeout(()=>{const phase=document.getElementById('startup-phase');if(!phase)return;window.__pocketStartupDiagnostic?.('watchdog');window.__pocketRevealStartupLog?.();phase.textContent=window.__pocketRevealStartupRecovery?.()?'加载时间较长，可重试或继续等待。':'加载时间较长，请稍候。';},18000);
 document.getElementById('startup-export').addEventListener('click',()=>{try{const raw=localStorage.getItem('pocket-wander:save:v1');if(!raw)throw Error();const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='Pocket-Mappori-原始存档.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),0);}catch{document.getElementById('startup-phase').textContent='无法读取本地进度，请检查浏览器存储权限。';}});
-window.addEventListener('error',(event)=>{if(!(event.target instanceof HTMLScriptElement)||event.target.type!=='module')return;clearTimeout(window.__pocketStartupWatchdog);window.__pocketRevealStartupLog?.();document.getElementById('startup-phase').textContent='游戏入口资源未能加载，请重试。';document.getElementById('startup-shell').dataset.state='failed';document.getElementById('startup-progress').hidden=true;document.getElementById('startup-retry').hidden=false;window.__pocketRevealCompatibility();},true);
+window.addEventListener('error',(event)=>{if(!(event.target instanceof HTMLScriptElement)||event.target.type!=='module')return;const shell=document.getElementById('startup-shell');if(!shell)return;clearTimeout(window.__pocketStartupWatchdog);window.__pocketRevealStartupLog?.();document.getElementById('startup-phase').textContent=window.__pocketRevealStartupRecovery?.()?'游戏入口资源未能加载，请重试。':'游戏入口资源未能加载。';shell.dataset.state='failed';document.getElementById('startup-progress').hidden=true;},true);
 </script>
 </body>
 </html>
