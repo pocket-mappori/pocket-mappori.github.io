@@ -399,14 +399,14 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
 <script>
 (() => {
   const mode = new URLSearchParams(location.search).get("cdn");
-  const path = "./assets/full-1793-20261204/";
-  const entry = "index-C8JIb0Xr.js";
-  const preloads = ["application-DYXrGtqI.js", "trace-BGvv5RYB.js", "webTradeJournal-Bx_EAWx8.js"];
+  const path = "./assets/full-1793-20261204-cup-privacy/";
+  const entry = "index-Bdn-DzR4.js";
+  const preloads = ["application-zFb2aDor.js", "trace-D14GDOjO.js", "webTradeJournal-D7F08i6T.js"];
 
-  const downloadSizes = new Map([["index-C8JIb0Xr.js", 53861], ["application-DYXrGtqI.js", 1941293], ["trace-BGvv5RYB.js", 8601], ["webTradeJournal-Bx_EAWx8.js", 13082135], ["application-5MB4cpIw.css", 466312]]);
+  const downloadSizes = new Map([["index-Bdn-DzR4.js", 53861], ["application-zFb2aDor.js", 1941527], ["trace-D14GDOjO.js", 8601], ["webTradeJournal-D7F08i6T.js", 13082338], ["application-5MB4cpIw.css", 466312]]);
   const progressMessage = "pocket-startup-download-v1";
 
-  const workerVersion = "pocket-mappori-public-1793-20261204-full";
+  const workerVersion = "pocket-mappori-public-1793-20261204-cup-privacy";
   function prepareWorker() {
     let serviceWorker;
     try {
@@ -432,7 +432,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
       }
       serviceWorker.addEventListener("controllerchange", connect);
       serviceWorker.addEventListener("message", check);
-      serviceWorker.register("./service-worker.js?build=full-1793-20261204", { updateViaCache: "none" }).then(connect).catch(() => done(false));
+      serviceWorker.register("./service-worker.js?build=full-1793-20261204-cup-privacy", { updateViaCache: "none" }).then(connect).catch(() => done(false));
       connect();
     });
   }
@@ -541,7 +541,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
   }
 
   function measure(source) {
-    const trial = { build: "full-1793-20261204", source };
+    const trial = { build: "full-1793-20261204-cup-privacy", source };
     window.__pocketCdnTrial = trial;
     const observer = new MutationObserver(() => {
       if (document.getElementById("startup-shell")) return;
@@ -584,8 +584,8 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
     try {
       const [app, trace] = await Promise.race([
         Promise.all([
-          import(base + "application-DYXrGtqI.js"),
-          import(base + "trace-BGvv5RYB.js"),
+          import(base + "application-zFb2aDor.js"),
+          import(base + "trace-D14GDOjO.js"),
           styleReady,
         ]),
         new Promise((_, reject) => {
@@ -644,7 +644,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
   const worker = prepareWorker();
   if (mode === "1") {
     const cdn = "https://fastly.jsdelivr.net";
-    const base = cdn + "/gh/pocket-mappori/pocket-mappori.github.io@e5e18a0be77f962b10c5c8530bcb506acf6ad1f3/docs/play/" + path.slice(2);
+    const base = cdn + "/gh/pocket-mappori/pocket-mappori.github.io@2d913bd18a289b84cf2ccfdeff55d11b99eeb7e1/docs/play/" + path.slice(2);
     document.head.append(link("preconnect", cdn));
     document.addEventListener("DOMContentLoaded", async () => {
       await startTrial(base, await worker);
@@ -705,7 +705,5 @@ window.__pocketStartupWatchdog=window.setTimeout(()=>{const phase=document.getEl
 document.getElementById('startup-export').addEventListener('click',()=>{try{const raw=localStorage.getItem('pocket-wander:save:v1');if(!raw)throw Error();const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='Pocket-Mappori-原始存档.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),0);}catch{document.getElementById('startup-phase').textContent='无法读取本地进度，请检查浏览器存储权限。';}});
 window.addEventListener('error',(event)=>{if(!(event.target instanceof HTMLScriptElement)||event.target.type!=='module')return;const shell=document.getElementById('startup-shell');if(!shell)return;clearTimeout(window.__pocketStartupWatchdog);window.__pocketRevealStartupLog?.();document.getElementById('startup-phase').textContent=window.__pocketRevealStartupRecovery?.()?'游戏入口资源未能加载，请重试。':'游戏入口资源未能加载。';shell.dataset.state='failed';document.getElementById('startup-progress').hidden=true;},true);
 </script>
-  <!-- Cloudflare Web Analytics: count document loads only. -->
-  <script async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"64f0494c0ff14dfa997fca9b1519b99b","spa":false}'></script>
 </body>
 </html>
