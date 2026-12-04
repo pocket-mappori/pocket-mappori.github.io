@@ -705,5 +705,7 @@ window.__pocketStartupWatchdog=window.setTimeout(()=>{const phase=document.getEl
 document.getElementById('startup-export').addEventListener('click',()=>{try{const raw=localStorage.getItem('pocket-wander:save:v1');if(!raw)throw Error();const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='Pocket-Mappori-原始存档.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),0);}catch{document.getElementById('startup-phase').textContent='无法读取本地进度，请检查浏览器存储权限。';}});
 window.addEventListener('error',(event)=>{if(!(event.target instanceof HTMLScriptElement)||event.target.type!=='module')return;const shell=document.getElementById('startup-shell');if(!shell)return;clearTimeout(window.__pocketStartupWatchdog);window.__pocketRevealStartupLog?.();document.getElementById('startup-phase').textContent=window.__pocketRevealStartupRecovery?.()?'游戏入口资源未能加载，请重试。':'游戏入口资源未能加载。';shell.dataset.state='failed';document.getElementById('startup-progress').hidden=true;},true);
 </script>
+  <!-- Cloudflare Web Analytics: count document loads only. -->
+  <script async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"64f0494c0ff14dfa997fca9b1519b99b","spa":false}'></script>
 </body>
 </html>
