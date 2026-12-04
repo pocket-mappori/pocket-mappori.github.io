@@ -8,8 +8,8 @@
     />
     <meta name="color-scheme" content="light dark" />
     <title>对战观战 · Pocket Mappori</title>
-    <script type="module" crossorigin src="./assets/index-B8lR9uxD.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CmrWkr6T.css">
+    <script type="module" crossorigin src="./assets/index-BCwKtJdI.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BLf6yDiw.css">
     <meta name="pocket-room-service" content="https://mappori-friend-link.pages.dev">
   </head>
   <body>
@@ -18,7 +18,32 @@
         <a class="watch-brand" href="/"
           ><span class="watch-mark" aria-hidden="true"></span>Pocket Mappori</a
         >
-        <a class="watch-home" href="#/" aria-current="page">观战大厅</a>
+        <div class="watch-nav-actions">
+          <a class="watch-home" href="#/" aria-current="page">观战大厅</a>
+          <button
+            class="watch-import"
+            type="button"
+            aria-label="导入素材"
+            aria-haspopup="dialog"
+            title="导入素材"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 15V3m-4 4 4-4 4 4M4 14v6a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-6"
+              />
+            </svg>
+          </button>
+        </div>
       </nav>
       <header class="watch-heading">
         <div class="watch-heading-panel">
@@ -28,5 +53,22 @@
       </header>
       <section id="content" aria-label="公开对战"></section>
     </main>
+    <dialog class="watch-assets" aria-labelledby="watch-assets-title">
+      <header class="watch-assets-heading">
+        <h2 id="watch-assets-title">导入素材</h2>
+        <form method="dialog">
+          <button
+            class="watch-import"
+            type="submit"
+            aria-label="关闭"
+            autofocus
+          >
+            ×
+          </button>
+        </form>
+      </header>
+      <p class="watch-assets-hint">与同一浏览器的网页版游戏共用素材。</p>
+      <div class="watch-asset-packs"></div>
+    </dialog>
   </body>
 </html>
