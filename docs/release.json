@@ -1,12 +1,12 @@
 {
   "version": "1.7.9.3",
   "edition": "full-catalog-web",
-  "build": "full-1793-20261204-cup-privacy",
+  "build": "full-1793-20261204-cup-shiny",
   "speciesCount": 1025,
   "entries": {
     "index.html": {
-      "path": "play/assets/full-1793-20261204-cup-privacy/index-Bdn-DzR4.js",
-      "sha256": "a2f7ad8b3f1b34c6a8382525465f62dfb61d25f5e8f0642fa99b867f6c74d7e2"
+      "path": "play/assets/full-1793-20261204-cup-shiny/index-BHtMTe4s.js",
+      "sha256": "15fc01a7c9cb816d7eb3c78b0d6da8697cdd1bb24b5d697977d7b308d2cb1a6c"
     }
   }
 }

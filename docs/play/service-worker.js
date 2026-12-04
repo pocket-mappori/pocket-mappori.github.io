@@ -1,15 +1,15 @@
-importScripts('./portrait-cache-worker.js?build=full-1793-20261204-cup-privacy');
+importScripts('./portrait-cache-worker.js?build=full-1793-20261204-cup-shiny');
 const CACHE_PREFIX = "pocket-mappori-public-";
-const CACHE_NAME = CACHE_PREFIX + "1793-20261204-cup-privacy";
+const CACHE_NAME = CACHE_PREFIX + "1793-20261204-cup-shiny";
 const SCOPE_URL = new URL(self.registration.scope);
-const ASSET_PATH = new URL("./assets/full-1793-20261204-cup-privacy/", SCOPE_URL).pathname;
-const CDN_PATH = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@2d913bd18a289b84cf2ccfdeff55d11b99eeb7e1/docs/play/assets/full-1793-20261204-cup-privacy/");
+const ASSET_PATH = new URL("./assets/full-1793-20261204-cup-shiny/", SCOPE_URL).pathname;
+const CDN_PATH = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@b1e0bc16f9d480b550a0096d073d7d0b609041b8/docs/play/assets/full-1793-20261204-cup-shiny/");
 const PROGRESS_MESSAGE = "pocket-startup-download-v1";
-const STARTUP_FILES = new Set(["index-Bdn-DzR4.js", "application-zFb2aDor.js", "trace-D14GDOjO.js", "webTradeJournal-D7F08i6T.js", "application-5MB4cpIw.css"]);
-const PREVIOUS_CACHE = CACHE_PREFIX + "1793-20261204-full";
-const PREVIOUS_SITE = new URL("./assets/full-1793-20261204/", SCOPE_URL);
-const PREVIOUS_CDN = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@e5e18a0be77f962b10c5c8530bcb506acf6ad1f3/docs/play/assets/full-1793-20261204/");
-importScripts("./assets/full-1793-20261204-cup-privacy/upgrade-map.js");
+const STARTUP_FILES = new Set(["index-BHtMTe4s.js", "application-BvSBqWzm.js", "trace-KJ7YpP1H.js", "webTradeJournal-C_S8Jztk.js", "application-5MB4cpIw.css"]);
+const PREVIOUS_CACHE = CACHE_PREFIX + "1793-20261204-cup-privacy";
+const PREVIOUS_SITE = new URL("./assets/full-1793-20261204-cup-privacy/", SCOPE_URL);
+const PREVIOUS_CDN = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@2d913bd18a289b84cf2ccfdeff55d11b99eeb7e1/docs/play/assets/full-1793-20261204-cup-privacy/");
+importScripts("./assets/full-1793-20261204-cup-shiny/upgrade-map.js");
 
 // Read only from an already installed previous release. A first visit goes straight to the full asset.
 async function fromPrevious(request, monitor) {
