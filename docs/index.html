@@ -173,6 +173,18 @@
       transition: background-color 160ms ease, transform 160ms ease;
     }
 
+    .apk { margin: .5rem auto 0; max-width: 25rem; color: var(--secondary); }
+    .apk summary, .apk button, .apk a {
+      width: fit-content; max-width: 100%; min-height: 44px; padding: .65rem .9rem;
+      border-radius: .8rem; color: var(--paper); font: inherit; cursor: pointer;
+    }
+    .apk summary { margin: auto; background: #25392e; }
+    .apk[open] summary { margin-bottom: .7rem; }
+    .apk p { line-height: 1.55; }
+    .apk button { border: 0; background: #25392e; }
+    .apk a { display: inline-block; }
+    .apk :focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+
     .community-group {
       margin-block-start: .75rem;
       color: var(--secondary);
@@ -373,6 +385,14 @@
         <p class="wordmark" lang="en">Pocket Mappori</p>
         <p class="summary">真实街道探索 <span aria-hidden="true">·</span> <strong>1,025</strong> 种宝可梦图鉴</p>
         <a class="play" href="/play/">开始游戏</a>
+        <details class="apk">
+          <summary>下载 APK</summary>
+          <p>夸克网盘文件夹（含安卓 APK 与可选素材）</p>
+          <p>更新前请先导出存档备份</p>
+          <a id="quark-link" href="https://pan.quark.cn/s/0d4b36e8b754" rel="external">打开夸克网盘</a>
+          <button type="button" id="copy-quark">复制夸克网盘链接</button>
+          <p id="copy-status" role="status"></p>
+        </details>
         <p class="community-group">游戏交流群 <span>1124193406</span></p>
         <nav class="text-links" aria-label="游戏信息">
           <a class="minor-link" href="#features">玩法说明</a>
@@ -487,6 +507,20 @@
   </dialog>
 
   <script>
+    const downloadPanel = document.querySelector(".apk");
+    const copyStatus = document.getElementById("copy-status");
+    downloadPanel.addEventListener("toggle", () => {
+      if (!downloadPanel.open) copyStatus.textContent = "";
+    });
+    document.getElementById("copy-quark").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById("quark-link").href);
+        copyStatus.textContent = "夸克网盘链接已复制";
+      } catch {
+        copyStatus.textContent = "复制失败，请直接打开夸克网盘，或手动复制链接。";
+      }
+    });
+
     const dialogs = [...document.querySelectorAll("dialog")];
     const gameChapters = new Set(["explore", "gym", "battle-systems"]);
     const baseUrl = () => location.href.split("#")[0];
