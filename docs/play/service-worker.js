@@ -1,15 +1,15 @@
-importScripts('./portrait-cache-worker.js?build=full-1795-20261209-melmetal-r2');
+importScripts('./portrait-cache-worker.js?build=full-1795-20261209-gmax-hotfix2');
 const CACHE_PREFIX = "pocket-mappori-public-";
-const CACHE_NAME = CACHE_PREFIX + "1795-20261209-melmetal-r2";
+const CACHE_NAME = CACHE_PREFIX + "1795-gmax-hotfix2";
 const SCOPE_URL = new URL(self.registration.scope);
-const ASSET_PATH = new URL("./assets/full-1795-20261209-melmetal-r2/", SCOPE_URL).pathname;
-const CDN_PATH = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@a6b6eb322f6b02822370a2d92ddbf1b073551e5b/docs/play/assets/full-1795-20261209-melmetal-r2/");
+const ASSET_PATH = new URL("./assets/full-1795-20261209-gmax-hotfix2/", SCOPE_URL).pathname;
+const CDN_PATH = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@6e615f27f18d2f0e03b5c41483ba28d29922b402/docs/play/assets/full-1795-20261209-gmax-hotfix2/");
 const PROGRESS_MESSAGE = "pocket-startup-download-v1";
-const STARTUP_FILES = new Set(["index-CC-gb9MK.js", "application-D5oJREC-.js", "trace-B5F7et6e.js", "webTradeJournal-DUnmNvoZ.js", "application-CeElzhap.css"]);
-const PREVIOUS_CACHE = CACHE_PREFIX + "1795-20261209-melmetal";
-const PREVIOUS_SITE = new URL("./assets/full-1795-20261209-melmetal/", SCOPE_URL);
-const PREVIOUS_CDN = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@d5a58afe08d0af5ff8a20e5ab00e1b2573e026e0/docs/play/assets/full-1795-20261209-melmetal/");
-importScripts("./assets/full-1795-20261209-melmetal-r2/upgrade-map.js");
+const STARTUP_FILES = new Set(["index-D2HY1n8K.js", "application-DTlHJ4cZ.js", "trace-CnpsUZq6.js", "webTradeJournal-6n4EUZu3.js", "application-CeElzhap.css"]);
+const PREVIOUS_CACHE = CACHE_PREFIX + "1795-20261209-melmetal-r2";
+const PREVIOUS_SITE = new URL("./assets/full-1795-20261209-melmetal-r2/", SCOPE_URL);
+const PREVIOUS_CDN = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@a6b6eb322f6b02822370a2d92ddbf1b073551e5b/docs/play/assets/full-1795-20261209-melmetal-r2/");
+importScripts("./assets/full-1795-20261209-gmax-hotfix2/upgrade-map.js");
 
 // Read only from an already installed previous release. A first visit goes straight to the full asset.
 async function fromPrevious(request, monitor) {

@@ -1,12 +1,12 @@
 {
   "version": "1.7.9.5",
   "edition": "full-catalog-web",
-  "build": "full-1795-20261209-melmetal-r2",
+  "build": "full-1795-20261209-gmax-hotfix2",
   "speciesCount": 1025,
   "entries": {
     "index.html": {
-      "path": "play/assets/full-1795-20261209-melmetal-r2/index-CC-gb9MK.js",
-      "sha256": "dcc3fe44b1375863ac1423558f826cb3ca369c0424268e64aee56c678a6c6eca"
+      "path": "play/assets/full-1795-20261209-gmax-hotfix2/index-D2HY1n8K.js",
+      "sha256": "cb699d844cc3b4bb11b6c6e07dad6175232656c4b5bdaf3967332867668532ec"
     }
   }
 }
