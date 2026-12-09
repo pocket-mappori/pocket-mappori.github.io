@@ -1,12 +1,12 @@
 {
   "version": "1.7.9.5",
   "edition": "full-catalog-web",
-  "build": "full-1795-20261209",
+  "build": "full-1795-20261209-melmetal",
   "speciesCount": 1025,
   "entries": {
     "index.html": {
-      "path": "play/assets/full-1795-20261209/index-DaAWfbkr.js",
-      "sha256": "fc6efd01ea587d396cebe8211286bd5cb58020ff7ca8fccd289908bcdf0873b2"
+      "path": "play/assets/full-1795-20261209-melmetal/index-BbSRqkxQ.js",
+      "sha256": "a7f63ddf02b31bc4aceef397576bf28a77a8dd3410fa3bc8a66787b3a9383825"
     }
   }
 }

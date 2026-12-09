@@ -1,15 +1,15 @@
-importScripts('./portrait-cache-worker.js?build=full-1795-20261209');
+importScripts('./portrait-cache-worker.js?build=full-1795-20261209-melmetal');
 const CACHE_PREFIX = "pocket-mappori-public-";
-const CACHE_NAME = CACHE_PREFIX + "1795-20261209";
+const CACHE_NAME = CACHE_PREFIX + "1795-20261209-melmetal";
 const SCOPE_URL = new URL(self.registration.scope);
-const ASSET_PATH = new URL("./assets/full-1795-20261209/", SCOPE_URL).pathname;
-const CDN_PATH = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@5ac532ab93f0bf3e4098920e61f742e36cd7ad2f/docs/play/assets/full-1795-20261209/");
+const ASSET_PATH = new URL("./assets/full-1795-20261209-melmetal/", SCOPE_URL).pathname;
+const CDN_PATH = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@d5a58afe08d0af5ff8a20e5ab00e1b2573e026e0/docs/play/assets/full-1795-20261209-melmetal/");
 const PROGRESS_MESSAGE = "pocket-startup-download-v1";
-const STARTUP_FILES = new Set(["index-DaAWfbkr.js", "application-Iu-doS8y.js", "trace-DzKGEghP.js", "webTradeJournal-760Z2-ua.js", "application-CeElzhap.css"]);
-const PREVIOUS_CACHE = CACHE_PREFIX + "1794-20261205-r2";
-const PREVIOUS_SITE = new URL("./assets/full-1794-20261205-r2/", SCOPE_URL);
-const PREVIOUS_CDN = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@ff0b88a22a405188c1a9946a023ac2c37de462e2/docs/play/assets/full-1794-20261205-r2/");
-importScripts("./assets/full-1795-20261209/upgrade-map.js");
+const STARTUP_FILES = new Set(["index-BbSRqkxQ.js", "application-pmpwRsnK.js", "trace-zaWJFov5.js", "webTradeJournal-CoQ9uvdz.js", "application-CeElzhap.css"]);
+const PREVIOUS_CACHE = CACHE_PREFIX + "1795-20261209";
+const PREVIOUS_SITE = new URL("./assets/full-1795-20261209/", SCOPE_URL);
+const PREVIOUS_CDN = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@5ac532ab93f0bf3e4098920e61f742e36cd7ad2f/docs/play/assets/full-1795-20261209/");
+importScripts("./assets/full-1795-20261209-melmetal/upgrade-map.js");
 
 // Read only from an already installed previous release. A first visit goes straight to the full asset.
 async function fromPrevious(request, monitor) {
