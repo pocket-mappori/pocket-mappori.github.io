@@ -399,14 +399,14 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
 <script>
 (() => {
   const mode = new URLSearchParams(location.search).get("cdn");
-  const path = "./assets/full-1795-20261209-melmetal/";
-  const entry = "index-BbSRqkxQ.js";
-  const preloads = ["application-pmpwRsnK.js", "trace-zaWJFov5.js", "webTradeJournal-CoQ9uvdz.js"];
+  const path = "./assets/full-1795-20261209-melmetal-r2/";
+  const entry = "index-CC-gb9MK.js";
+  const preloads = ["application-D5oJREC-.js", "trace-B5F7et6e.js", "webTradeJournal-DUnmNvoZ.js"];
 
-  const downloadSizes = new Map([["index-BbSRqkxQ.js", 53861], ["application-pmpwRsnK.js", 2036327], ["trace-zaWJFov5.js", 8601], ["webTradeJournal-CoQ9uvdz.js", 13458142], ["application-CeElzhap.css", 493546]]);
+  const downloadSizes = new Map([["index-CC-gb9MK.js", 53861], ["application-D5oJREC-.js", 2036327], ["trace-B5F7et6e.js", 8601], ["webTradeJournal-DUnmNvoZ.js", 13458281], ["application-CeElzhap.css", 493546]]);
   const progressMessage = "pocket-startup-download-v1";
 
-  const workerVersion = "pocket-mappori-public-1795-20261209-melmetal";
+  const workerVersion = "pocket-mappori-public-1795-20261209-melmetal-r2";
   function prepareWorker() {
     let serviceWorker;
     try {
@@ -432,7 +432,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
       }
       serviceWorker.addEventListener("controllerchange", connect);
       serviceWorker.addEventListener("message", check);
-      serviceWorker.register("./service-worker.js?build=full-1795-20261209-melmetal", { updateViaCache: "none" }).then(connect).catch(() => done(false));
+      serviceWorker.register("./service-worker.js?build=full-1795-20261209-melmetal-r2", { updateViaCache: "none" }).then(connect).catch(() => done(false));
       connect();
     });
   }
@@ -541,7 +541,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
   }
 
   function measure(source) {
-    const trial = { build: "full-1795-20261209-melmetal", source };
+    const trial = { build: "full-1795-20261209-melmetal-r2", source };
     window.__pocketCdnTrial = trial;
     const observer = new MutationObserver(() => {
       if (document.getElementById("startup-shell")) return;
@@ -584,8 +584,8 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
     try {
       const [app, trace] = await Promise.race([
         Promise.all([
-          import(base + "application-pmpwRsnK.js"),
-          import(base + "trace-zaWJFov5.js"),
+          import(base + "application-D5oJREC-.js"),
+          import(base + "trace-B5F7et6e.js"),
           styleReady,
         ]),
         new Promise((_, reject) => {
@@ -644,7 +644,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
   const worker = prepareWorker();
   if (mode === "1") {
     const cdn = "https://fastly.jsdelivr.net";
-    const base = cdn + "/gh/pocket-mappori/pocket-mappori.github.io@d5a58afe08d0af5ff8a20e5ab00e1b2573e026e0/docs/play/" + path.slice(2);
+    const base = cdn + "/gh/pocket-mappori/pocket-mappori.github.io@a6b6eb322f6b02822370a2d92ddbf1b073551e5b/docs/play/" + path.slice(2);
     document.head.append(link("preconnect", cdn));
     document.addEventListener("DOMContentLoaded", async () => {
       await startTrial(base, await worker);
