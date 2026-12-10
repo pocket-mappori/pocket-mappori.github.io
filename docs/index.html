@@ -174,7 +174,7 @@
     }
 
     .apk { margin: .5rem auto 0; max-width: 25rem; color: var(--secondary); }
-    .apk summary, .apk button, .apk a {
+    .apk summary, .apk button, .apk a, .community-channel {
       width: fit-content; max-width: 100%; min-height: 44px; padding: .65rem .9rem;
       border-radius: .8rem; color: var(--paper); font: inherit; cursor: pointer;
     }
@@ -185,17 +185,11 @@
     .apk a { display: inline-block; }
     .apk :focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
 
-    .community-group {
+    .community-channel {
+      display: inline-block;
       margin-block-start: .75rem;
-      color: var(--secondary);
-      font-size: .9375rem;
-      line-height: 1.5;
-    }
-    .community-group span {
-      color: var(--paper);
-      font-variant-numeric: tabular-nums;
-      -webkit-user-select: all;
-      user-select: all;
+      background: #25392e;
+      text-decoration: none;
     }
 
     .play:active { transform: translateY(1px); }
@@ -393,7 +387,7 @@
           <button type="button" id="copy-quark">复制夸克网盘链接</button>
           <p id="copy-status" role="status"></p>
         </details>
-        <p class="community-group">游戏交流群 <span>1124193406</span></p>
+        <a class="community-channel" href="https://pd.qq.com/s/gbziq26qb1?b=5" rel="external">加入官方QQ频道讨论</a>
         <nav class="text-links" aria-label="游戏信息">
           <a class="minor-link" href="#features">玩法说明</a>
           <a class="minor-link" href="/spectate/">观战大厅</a>
