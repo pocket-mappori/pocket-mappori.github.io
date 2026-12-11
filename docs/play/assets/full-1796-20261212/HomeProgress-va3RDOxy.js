@@ -1,0 +1,1 @@
+import{j as s}from"./application-B1OSjgdN.js";function t({label:e,value:o,max:a}){const r=Math.max(0,Math.min(a,o));return s.jsx("span",{className:"home-smooth-progress",role:"progressbar","aria-label":e,"aria-valuemin":0,"aria-valuenow":r,"aria-valuemax":a,children:s.jsx("span",{style:{transform:`scaleX(${r/a})`}})})}export{t as H};

@@ -1,0 +1,1 @@
+.reward-list-points{color:var(--night-ink);font-weight:600}.reward-list{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:var(--font-caption);list-style:none;padding:0;margin:0}.reward-list>li{min-height:22px;display:flex;align-items:center;gap:4px;max-width:100%;overflow-wrap:anywhere}
