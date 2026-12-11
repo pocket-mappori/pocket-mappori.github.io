@@ -1,15 +1,15 @@
-importScripts('./portrait-cache-worker.js?build=full-1795-20261209-gmax-hotfix2');
+importScripts('./portrait-cache-worker.js?build=full-1796-20261212');
 const CACHE_PREFIX = "pocket-mappori-public-";
-const CACHE_NAME = CACHE_PREFIX + "1795-gmax-hotfix2";
+const CACHE_NAME = CACHE_PREFIX + "1796-20261212";
 const SCOPE_URL = new URL(self.registration.scope);
-const ASSET_PATH = new URL("./assets/full-1795-20261209-gmax-hotfix2/", SCOPE_URL).pathname;
-const CDN_PATH = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@6e615f27f18d2f0e03b5c41483ba28d29922b402/docs/play/assets/full-1795-20261209-gmax-hotfix2/");
+const ASSET_PATH = new URL("./assets/full-1796-20261212/", SCOPE_URL).pathname;
+const CDN_PATH = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@049e2c12436cf85d7f2763d2680f41a0b019de39/docs/play/assets/full-1796-20261212/");
 const PROGRESS_MESSAGE = "pocket-startup-download-v1";
-const STARTUP_FILES = new Set(["index-D2HY1n8K.js", "application-DTlHJ4cZ.js", "trace-CnpsUZq6.js", "webTradeJournal-6n4EUZu3.js", "application-CeElzhap.css"]);
-const PREVIOUS_CACHE = CACHE_PREFIX + "1795-20261209-melmetal-r2";
-const PREVIOUS_SITE = new URL("./assets/full-1795-20261209-melmetal-r2/", SCOPE_URL);
-const PREVIOUS_CDN = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@a6b6eb322f6b02822370a2d92ddbf1b073551e5b/docs/play/assets/full-1795-20261209-melmetal-r2/");
-importScripts("./assets/full-1795-20261209-gmax-hotfix2/upgrade-map.js");
+const STARTUP_FILES = new Set(["index-D9vQJ6wr.js", "application-B1OSjgdN.js", "trace-FOQNgtKl.js", "webTradeJournal-BfYW2ir2.js", "application-CHzpJzb-.css"]);
+const PREVIOUS_CACHE = CACHE_PREFIX + "1795-gmax-hotfix2";
+const PREVIOUS_SITE = new URL("./assets/full-1795-20261209-gmax-hotfix2/", SCOPE_URL);
+const PREVIOUS_CDN = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@6e615f27f18d2f0e03b5c41483ba28d29922b402/docs/play/assets/full-1795-20261209-gmax-hotfix2/");
+importScripts("./assets/full-1796-20261212/upgrade-map.js");
 
 // Read only from an already installed previous release. A first visit goes straight to the full asset.
 async function fromPrevious(request, monitor) {
