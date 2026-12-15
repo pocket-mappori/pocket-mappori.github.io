@@ -1,10 +1,10 @@
 # Pocket Mappori · 口袋漫图
 
-[开始游戏](https://pocket-mappori.github.io/play/) · [观战大厅](https://pocket-mappori.github.io/spectate/) · [版本记录](https://pocket-mappori.github.io/#updates) · 交流群 **1124193406**
+[开始游戏](https://pocket-mappori.github.io/play/) · [下载 Android 版](https://pan.quark.cn/s/96ebf26aa0bd) · [观战大厅](https://pocket-mappori.github.io/spectate/) · [更新记录](https://pocket-mappori.github.io/#updates) · 交流群 **1124193406**
 
 口袋漫图是一款跟着真实脚步探索的宝可梦同人游戏。选一只伙伴同行，沿着熟悉的街道散步，看看今天能遇见谁。
 
-## 今天去哪儿？
+## 1.7.9.7 · 今天去哪儿？
 
 - **在路上**　地图上出现黄色「！」时，找托马斯博士开启大量出现调查。每天的主角全球一致，北京时间零点换班。
 - **回家园**　把蛋放进孵化槽，准备下一次出门要吃的闪耀三明治。制作台升到 Lv.4 后，还能做信标，把调查地点选在常走的路上。
