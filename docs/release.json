@@ -1,12 +1,12 @@
 {
-  "version": "1.7.9.7",
+  "version": "1.7.9.8",
   "edition": "full-catalog-web",
-  "build": "full-1797-20261215",
+  "build": "full-1798-20261220",
   "speciesCount": 1025,
   "entries": {
     "index.html": {
-      "path": "play/assets/full-1797-20261215/index-Dm6qd2Ru.js",
-      "sha256": "45103ad16ec8f976ffe2d2e6704850d59fb6abf5144f3cacca4d3ed6d713f871"
+      "path": "play/assets/full-1798-20261220/index-C-0w2-et.js",
+      "sha256": "8b96f3016656920af706015802b5e6ef85e0cdbfb3ee832768a6462ecf870acc"
     }
   }
 }

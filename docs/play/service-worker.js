@@ -1,15 +1,15 @@
-importScripts('./portrait-cache-worker.js?build=full-1797-20261215');
+importScripts('./portrait-cache-worker.js?build=full-1798-20261220');
 const CACHE_PREFIX = "pocket-mappori-public-";
-const CACHE_NAME = CACHE_PREFIX + "1797-20261215";
+const CACHE_NAME = CACHE_PREFIX + "1798-20261220";
 const SCOPE_URL = new URL(self.registration.scope);
-const ASSET_PATH = new URL("./assets/full-1797-20261215/", SCOPE_URL).pathname;
-const CDN_PATH = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@fdfa2c99410553534cd50cfc3b15603ee5399e27/docs/play/assets/full-1797-20261215/");
+const ASSET_PATH = new URL("./assets/full-1798-20261220/", SCOPE_URL).pathname;
+const CDN_PATH = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@f003e2d96c27351d3e7d7b0745445106357cc6e7/docs/play/assets/full-1798-20261220/");
 const PROGRESS_MESSAGE = "pocket-startup-download-v1";
-const STARTUP_FILES = new Set(["index-Dm6qd2Ru.js", "application-DAWwpB-J.js", "trace-FNEQXlpu.js", "webTradeJournal-CbMGeJtc.js", "_commonjsHelpers-Cpj98o6Y.js", "application-Sdc2h0kT.css"]);
-const PREVIOUS_CACHE = CACHE_PREFIX + "1796-20261212";
-const PREVIOUS_SITE = new URL("./assets/full-1796-20261212/", SCOPE_URL);
-const PREVIOUS_CDN = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@049e2c12436cf85d7f2763d2680f41a0b019de39/docs/play/assets/full-1796-20261212/");
-importScripts("./assets/full-1797-20261215/upgrade-map.js");
+const STARTUP_FILES = new Set(["index-C-0w2-et.js", "primarySave-Lwql717H.js", "trace-CAT2BT6B.js", "_commonjsHelpers-Cpj98o6Y.js", "application-Dp13E-lm.js", "webTradeJournal-C9mO7Box.js", "automaticSaveBackups-Cb6M5M34.js", "application-D1ydolVJ.css"]);
+const PREVIOUS_CACHE = CACHE_PREFIX + "1797-20261215";
+const PREVIOUS_SITE = new URL("./assets/full-1797-20261215/", SCOPE_URL);
+const PREVIOUS_CDN = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@fdfa2c99410553534cd50cfc3b15603ee5399e27/docs/play/assets/full-1797-20261215/");
+importScripts("./assets/full-1798-20261220/upgrade-map.js");
 
 // Read only from an already installed previous release. A first visit goes straight to the full asset.
 async function fromPrevious(request, monitor) {
