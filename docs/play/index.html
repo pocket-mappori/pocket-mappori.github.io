@@ -399,14 +399,14 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
 <script>
 (() => {
   const mode = new URLSearchParams(location.search).get("cdn");
-  const path = "./assets/full-1798-20261220/";
-  const entry = "index-C-0w2-et.js";
-  const preloads = ["primarySave-Lwql717H.js", "trace-CAT2BT6B.js", "_commonjsHelpers-Cpj98o6Y.js", "application-Dp13E-lm.js", "webTradeJournal-C9mO7Box.js", "automaticSaveBackups-Cb6M5M34.js"];
+  const path = "./assets/full-1799-20261221/";
+  const entry = "index-CKjeNWWO.js";
+  const preloads = ["primarySave-ixZaNHmQ.js", "trace-Dnb_eFl9.js", "emergencySlot-DwRscXSW.js", "application-Bvkhq3A4.js", "webTradeJournal-697VM98x.js", "automaticSaveBackups-BDO6TFbH.js"];
 
-  const downloadSizes = new Map([["index-C-0w2-et.js", 54718], ["primarySave-Lwql717H.js", 13548645], ["trace-CAT2BT6B.js", 8527], ["_commonjsHelpers-Cpj98o6Y.js", 236], ["application-Dp13E-lm.js", 2290792], ["webTradeJournal-C9mO7Box.js", 84973], ["automaticSaveBackups-Cb6M5M34.js", 6311], ["application-D1ydolVJ.css", 561719]]);
+  const downloadSizes = new Map([["index-CKjeNWWO.js", 54699], ["primarySave-ixZaNHmQ.js", 13544913], ["trace-Dnb_eFl9.js", 8556], ["emergencySlot-DwRscXSW.js", 8919], ["application-Bvkhq3A4.js", 2294777], ["webTradeJournal-697VM98x.js", 85101], ["automaticSaveBackups-BDO6TFbH.js", 6504], ["application-C9Xozibt.css", 561955]]);
   const progressMessage = "pocket-startup-download-v1";
 
-  const workerVersion = "pocket-mappori-public-1798-20261220";
+  const workerVersion = "pocket-mappori-public-1799-20261221";
   function prepareWorker() {
     let serviceWorker;
     try {
@@ -432,7 +432,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
       }
       serviceWorker.addEventListener("controllerchange", connect);
       serviceWorker.addEventListener("message", check);
-      serviceWorker.register("./service-worker.js?build=full-1798-20261220", { updateViaCache: "none" }).then(connect).catch(() => done(false));
+      serviceWorker.register("./service-worker.js?build=full-1799-20261221", { updateViaCache: "none" }).then(connect).catch(() => done(false));
       connect();
     });
   }
@@ -541,7 +541,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
   }
 
   function measure(source) {
-    const trial = { build: "full-1798-20261220", source };
+    const trial = { build: "full-1799-20261221", source };
     window.__pocketCdnTrial = trial;
     const observer = new MutationObserver(() => {
       if (document.getElementById("startup-shell")) return;
@@ -574,7 +574,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
     const download = monitored ? watchDownload(base, true) : undefined;
     const started = performance.now();
     const preloaded = preload(base);
-    const style = link("stylesheet", base + "application-D1ydolVJ.css");
+    const style = link("stylesheet", base + "application-C9Xozibt.css");
     const styleReady = new Promise((resolve, reject) => {
       style.onload = resolve;
       style.onerror = () => reject(Error("CDN stylesheet unavailable"));
@@ -584,8 +584,8 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
     try {
       const [app, trace] = await Promise.race([
         Promise.all([
-          import(base + "application-Dp13E-lm.js"),
-          import(base + "trace-CAT2BT6B.js"),
+          import(base + "application-Bvkhq3A4.js"),
+          import(base + "trace-Dnb_eFl9.js"),
           styleReady,
         ]),
         new Promise((_, reject) => {
@@ -595,9 +595,9 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
           }, 1000);
         }),
       ]);
-      if (typeof app.eP?.mountApplication !== "function")
+      if (typeof app.eM?.mountApplication !== "function")
         throw Error("CDN application entry incompatible");
-      return { mount: app.eP.mountApplication, trace };
+      return { mount: app.eM.mountApplication, trace };
     } catch (error) {
       style.remove();
       preloaded.forEach((element) => element.remove());
@@ -624,10 +624,10 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
     trial.source = "cdn";
 
  document.getElementById("startup-export")?.addEventListener("click",event=>{
-  const raw=localStorage.getItem("pocket-wander:save:v1")
+  const raw=localStorage.getItem(primaryKey)
   if(!raw?.startsWith('{"mapporiBlocks":'))return
   event.stopImmediatePropagation()
-  void import(base + "primarySave-Lwql717H.js").then(module=>module.sO).then(async({originalSaveText})=>{
+  void import(base + "primarySave-ixZaNHmQ.js").then(module=>module.sV).then(async({originalSaveText})=>{
     const text=await originalSaveText(raw)
     const a=document.createElement("a")
     a.download="Pocket-Mappori-原始存档.json"
@@ -639,6 +639,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
     if(phase)phase.textContent="存档暂时无法完整读取，请重试或恢复备份。"
   })
  },{capture:true})
+
 
     const { mount, trace } = app;
     trace.s("resources");
@@ -662,7 +663,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
   const worker = prepareWorker();
   if (mode === "1") {
     const cdn = "https://fastly.jsdelivr.net";
-    const base = cdn + "/gh/pocket-mappori/pocket-mappori.github.io@f003e2d96c27351d3e7d7b0745445106357cc6e7/docs/play/" + path.slice(2);
+    const base = cdn + "/gh/pocket-mappori/pocket-mappori.github.io@8426110141a050442ef0c1407eb78f270fe89d13/docs/play/" + path.slice(2);
     document.head.append(link("preconnect", cdn));
     document.addEventListener("DOMContentLoaded", async () => {
       await startTrial(base, await worker);
@@ -675,7 +676,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
   }
 })();
 </script>
-<meta name="pocket-mappori-version" content="1.7.9.8">
+<meta name="pocket-mappori-version" content="1.7.9.9">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"/>
@@ -720,7 +721,7 @@ html[data-startup-player-handoff="unlocated"] .startup1813 .startup-avatar {
 <script>
 
 window.__pocketStartupWatchdog=window.setTimeout(()=>{const phase=document.getElementById('startup-phase');if(!phase)return;window.__pocketStartupDiagnostic?.('watchdog');window.__pocketRevealStartupLog?.();phase.textContent=window.__pocketRevealStartupRecovery?.()?'加载时间较长，可重试或继续等待。':'加载时间较长，请稍候。';},18000);
-document.getElementById('startup-export').addEventListener('click',()=>{try{const raw=localStorage.getItem('pocket-wander:save:v1');if(!raw||raw.startsWith('{"mapporiBlocks":'))throw Error();const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='Pocket-Mappori-原始存档.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),0);}catch{document.getElementById('startup-phase').textContent='无法读取本地进度，请检查浏览器存储权限。';}});
+document.getElementById('startup-export').addEventListener('click',()=>{try{const raw=(localStorage.getItem('pocket-wander:save:v1:native') || localStorage.getItem('pocket-wander:active-emergency:v1')) ? null : localStorage.getItem('pocket-wander:save:v1');if(!raw||raw.startsWith('{"mapporiBlocks":'))throw Error();const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='Pocket-Mappori-原始存档.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),0);}catch{document.getElementById('startup-phase').textContent='无法读取本地进度，请检查浏览器存储权限。';}});
 window.addEventListener('error',(event)=>{if(!(event.target instanceof HTMLScriptElement)||event.target.type!=='module')return;const shell=document.getElementById('startup-shell');if(!shell)return;clearTimeout(window.__pocketStartupWatchdog);window.__pocketRevealStartupLog?.();document.getElementById('startup-phase').textContent=window.__pocketRevealStartupRecovery?.()?'游戏入口资源未能加载，请重试。':'游戏入口资源未能加载。';shell.dataset.state='failed';document.getElementById('startup-progress').hidden=true;},true);
 </script>
   <script async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"64f0494c0ff14dfa997fca9b1519b99b","spa":false}'></script>
