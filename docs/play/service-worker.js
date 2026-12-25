@@ -1,15 +1,15 @@
-importScripts('./portrait-cache-worker.js?build=full-1799-20261221');
+importScripts('./portrait-cache-worker.js?build=full-17910-20261225-rc271');
 const CACHE_PREFIX = "pocket-mappori-public-";
-const CACHE_NAME = CACHE_PREFIX + "1799-20261221";
+const CACHE_NAME = CACHE_PREFIX + "17910-20261225-rc271";
 const SCOPE_URL = new URL(self.registration.scope);
-const ASSET_PATH = new URL("./assets/full-1799-20261221/", SCOPE_URL).pathname;
-const CDN_PATH = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@8426110141a050442ef0c1407eb78f270fe89d13/docs/play/assets/full-1799-20261221/");
+const ASSET_PATH = new URL("./assets/full-17910-20261225-rc271/", SCOPE_URL).pathname;
+const CDN_PATH = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@3c5d53e118e072c608eff19e17f63ec3d7769ff1/docs/play/assets/full-17910-20261225-rc271/");
 const PROGRESS_MESSAGE = "pocket-startup-download-v1";
-const STARTUP_FILES = new Set(["index-CKjeNWWO.js", "primarySave-ixZaNHmQ.js", "trace-Dnb_eFl9.js", "emergencySlot-DwRscXSW.js", "application-Bvkhq3A4.js", "webTradeJournal-697VM98x.js", "automaticSaveBackups-BDO6TFbH.js", "application-C9Xozibt.css"]);
-const PREVIOUS_CACHE = CACHE_PREFIX + "1798-20261220";
-const PREVIOUS_SITE = new URL("./assets/full-1798-20261220/", SCOPE_URL);
-const PREVIOUS_CDN = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@f003e2d96c27351d3e7d7b0745445106357cc6e7/docs/play/assets/full-1798-20261220/");
-importScripts("./assets/full-1799-20261221/upgrade-map.js");
+const STARTUP_FILES = new Set(["index-DPGm2Zb_.js", "primarySave-D_VY6Wfv.js", "trace-Bogk-udP.js", "emergencySlot-DwRscXSW.js", "application-C2wV2_kC.js", "webTradeJournal-C3tCb02c.js", "automaticSaveBackups-Daz3yOPl.js", "application-_8abn5Vr.css"]);
+const PREVIOUS_CACHE = CACHE_PREFIX + "1799-20261221";
+const PREVIOUS_SITE = new URL("./assets/full-1799-20261221/", SCOPE_URL);
+const PREVIOUS_CDN = new URL("https://fastly.jsdelivr.net/gh/pocket-mappori/pocket-mappori.github.io@8426110141a050442ef0c1407eb78f270fe89d13/docs/play/assets/full-1799-20261221/");
+importScripts("./assets/full-17910-20261225-rc271/upgrade-map.js");
 
 // Read only from an already installed previous release. A first visit goes straight to the full asset.
 async function fromPrevious(request, monitor) {
