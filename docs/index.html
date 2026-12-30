@@ -361,6 +361,15 @@
       .feature-nav .minor-link { padding-inline: .35rem; }
     }
 
+    @media (max-width: 30rem) {
+      .text-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-inline-size: 18rem;
+        margin-inline: auto;
+      }
+    }
+
     @media (max-height: 32rem) {
       .hero { padding-block: .9rem 1rem; }
       .map-mark { margin-block-end: .65rem; }
@@ -401,6 +410,7 @@
         <a class="community-channel" href="https://pd.qq.com/s/gbziq26qb1?b=5" rel="external">加入官方QQ频道讨论</a>
         <nav class="text-links" aria-label="游戏信息">
           <a class="minor-link" href="#features">玩法说明</a>
+          <a class="minor-link" href="/wiki/">游戏 Wiki</a>
           <a class="minor-link" href="/spectate/">观战大厅</a>
           <a class="minor-link" href="#updates">更新记录<span class="update-new" lang="en">NEW</span></a>
         </nav>
