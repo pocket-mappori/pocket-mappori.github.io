@@ -1,0 +1,1 @@
+import{au as d,av as s}from"./primarySave-BraYra95.js";function a(e,i){const o=e.home?.cuisine?.unlocked,n=i.home?.cuisine?.unlocked.find(c=>!o?.includes(c));return n===void 0?void 0:d(s(n))?.name}export{a as n};
